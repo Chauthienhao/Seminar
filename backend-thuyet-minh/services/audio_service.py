@@ -95,6 +95,7 @@ class AudioService:
     # ---------- CMS: quản trị hiện vật ----------
 
     def create_artifact(self, payload: ArtifactCreate) -> ArtifactDetail:
+        # An artifact is only valid with a unique code, an existing POI, and its submitted translations.
         if self.artifacts.get_by_code(payload.code) is not None:
             raise ConflictError(f"Mã hiện vật '{payload.code}' đã tồn tại")
         self._validate_poi(payload.poi_id)

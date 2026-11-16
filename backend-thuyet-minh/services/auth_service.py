@@ -15,6 +15,7 @@ class AuthService:
         self.users = UserRepository(db)
 
     def login(self, payload: LoginRequest) -> TokenResponse:
+        # Accept only an existing account with a valid bcrypt password and a CMS role.
         user = self.users.get_by_username(payload.username)
         if user is None or not verify_password(payload.password, user.password_hash):
             raise InvalidCredentialsError("Sai tên đăng nhập hoặc mật khẩu")
@@ -22,6 +23,7 @@ class AuthService:
             raise InvalidCredentialsError("Tài khoản không có quyền quản trị")
 
         self.users.update_last_login(user)
+        # The JWT subject identifies the admin; dependencies re-check the current DB role per request.
         token = create_access_token(subject=user.id, extra_claims={"role": user.role})
         return TokenResponse(access_token=token)
 

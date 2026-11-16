@@ -63,6 +63,7 @@ async function adminRequest(path, options = {}) {
 const json = (method, body) => ({ method, body: JSON.stringify(body) })
 
 export async function login(username, password) {
+  // Login is the only CMS request without a bearer token; AdminDashboard stores the returned JWT.
   const res = await fetch(`${ADMIN_API}/login`, {
     cache: 'no-store',
     ...json('POST', { username, password }),
@@ -82,6 +83,7 @@ export const adminApi = {
   onlineDevices: () => adminRequest('/stats/online'),
 
   // ---------- Hiện vật ----------
+  // All artifact CRUD and translation calls share adminRequest, so the JWT and 401 handling stay consistent.
   listArtifacts: (q = '', limit = 200) => {
     const params = new URLSearchParams({ limit })
     if (q) params.set('q', q)
