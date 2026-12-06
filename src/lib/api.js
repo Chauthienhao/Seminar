@@ -4,9 +4,8 @@
  * đây thay vì tự viết fetch() rải rác — nếu sau này đổi base URL hay thêm header
  * (ví dụ token đăng nhập CMS) thì chỉ cần sửa một chỗ.
  *
- * '/api' được Vite proxy sang backend thật ở http://localhost:8000 (xem vite.config.js),
- * nên khi code chạy trong trình duyệt, request thực tế là gọi cùng origin — không bị
- * chặn bởi CORS lúc dev.
+ * '/api' luôn cùng origin: Vite proxy khi dev, FastAPI phục vụ frontend đã build khi demo.
+ * Trình duyệt không cần biết cổng nội bộ, địa chỉ database hay địa chỉ dịch vụ TTS.
  */
 
 const BASE_URL = '/api'
@@ -21,8 +20,9 @@ class ApiError extends Error {
 
 async function request(path, options = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    cache: 'no-store',
     ...options,
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
   })
 
   if (!res.ok) {
@@ -64,6 +64,8 @@ export const api = {
   // ---------- Phòng & bản đồ ----------
   listMapPois: (lang = 'vi', options = {}) =>
     request(withQuery('/map/pois', { lang }), options),
+  findNearbyPoi: (lat, lng, lang = 'vi') =>
+    request(withQuery('/map/nearby', { lat, lng, lang })),
   listRooms: () => request('/rooms'),
 
   // ---------- Tuyến tham quan ----------

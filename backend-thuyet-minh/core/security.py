@@ -11,16 +11,20 @@ from core.config import settings
 
 
 def hash_password(plain_password: str) -> str:
-    password_bytes = plain_password.encode("utf-8")[:72]
+    password_bytes = plain_password.encode("utf-8")
+    if len(password_bytes) > 72:
+        raise ValueError("Mật khẩu không được dài quá 72 byte UTF-8")
     hashed = bcrypt.hashpw(password_bytes, bcrypt.gensalt())
     return hashed.decode("utf-8")
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
-    password_bytes = plain_password.encode("utf-8")[:72]
+    password_bytes = plain_password.encode("utf-8")
+    if len(password_bytes) > 72:
+        return False
     try:
         return bcrypt.checkpw(password_bytes, password_hash.encode("utf-8"))
-    except ValueError:
+    except (ValueError, AttributeError):
         # password_hash trong DB không phải bcrypt hash hợp lệ (ví dụ còn để
         # placeholder 'REPLACE_WITH_REAL_BCRYPT_HASH' từ seed_data.sql)
         return False

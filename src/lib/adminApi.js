@@ -30,6 +30,7 @@ async function adminRequest(path, options = {}) {
   // Gửi file (FormData) thì để trình duyệt tự đặt Content-Type kèm boundary
   const isFormData = options.body instanceof FormData
   const res = await fetch(`${ADMIN_API}${path}`, {
+    cache: 'no-store',
     ...options,
     headers: {
       ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
@@ -63,6 +64,7 @@ const json = (method, body) => ({ method, body: JSON.stringify(body) })
 
 export async function login(username, password) {
   const res = await fetch(`${ADMIN_API}/login`, {
+    cache: 'no-store',
     ...json('POST', { username, password }),
     headers: { 'Content-Type': 'application/json' },
   })

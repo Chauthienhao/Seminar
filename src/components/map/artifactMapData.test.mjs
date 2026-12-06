@@ -5,6 +5,7 @@ import {
   normalizePois,
   parseCoordinate,
   shortDescription,
+  spreadOverlappingPoints,
 } from './artifactMapData.mjs';
 
 test('accepts real zero, numeric strings, and coordinate limits', () => {
@@ -63,6 +64,19 @@ test('viewport signature changes only when coordinate values change', () => {
   const reordered = normalizePois([{ id: 'b', lat: 11, lng: 107, name_vi: 'Changed' }, { id: 'a', lat: 10, lng: 106 }, { id: 'c', lat: 10, lng: 106 }]);
   assert.equal(coordinateSignature(first), coordinateSignature(reordered));
   assert.notEqual(coordinateSignature(first), coordinateSignature(normalizePois([{ id: 'a', lat: 12, lng: 106 }])));
+});
+
+test('spreads nearby POIs on screen but leaves distant POIs in place', () => {
+  const points = spreadOverlappingPoints([
+    { id: 'a', x: 10, y: 10 },
+    { id: 'b', x: 20, y: 10 },
+    { id: 'c', x: 300, y: 300 },
+  ]);
+  assert.equal(points[0].displaced, true);
+  assert.equal(points[1].displaced, true);
+  assert.equal(points[2].displaced, false);
+  assert.ok(Math.hypot(points[0].displayX - points[1].displayX, points[0].displayY - points[1].displayY) > 52);
+  assert.deepEqual([points[2].displayX, points[2].displayY], [300, 300]);
 });
 
 test('short description is plain text, bounded, and never supplies invented content', () => {

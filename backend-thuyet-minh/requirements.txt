@@ -6,6 +6,7 @@ python-dotenv>=1.0.0
 bcrypt>=4.0.0
 python-jose[cryptography]>=3.3.0
 pydantic>=2.9.0
+python-multipart>=0.0.18
 
 # Dev / test
 pytest>=8.3.0

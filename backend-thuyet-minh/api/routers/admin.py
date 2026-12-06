@@ -2,11 +2,13 @@
 Router CMS — quản trị hiện vật/điểm tham quan (POI)/tuyến tham quan/phòng, xem thống kê.
 Toàn bộ endpoint (trừ /admin/login) yêu cầu JWT hợp lệ qua `get_current_user`.
 """
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile, status
 from sqlalchemy.orm import Session
 
 from api.dependencies import get_current_user
+from core.config import settings
 from core.database import get_db
+from core.rate_limit import RequestLimiter
 from core.exceptions import ConflictError, InvalidCredentialsError, InvalidDataError, NotFoundError
 from domain.schemas import (
     ArtifactAdminOut,
@@ -39,12 +41,14 @@ from services.map_service import MapService
 from services.upload_service import MAX_IMAGE_BYTES, save_artifact_image
 
 router = APIRouter(prefix="/admin", tags=["admin"])
+_login_limiter = RequestLimiter(settings.LOGIN_MAX_ATTEMPTS, settings.LOGIN_WINDOW_SECONDS)
 
 
 # ---------- Đăng nhập ----------
 
 @router.post("/login", response_model=TokenResponse)
-def login(payload: LoginRequest, db: Session = Depends(get_db)):
+def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    _login_limiter.check(request.client.host if request.client else "unknown")
     try:
         return AuthService(db).login(payload)
     except InvalidCredentialsError as e:

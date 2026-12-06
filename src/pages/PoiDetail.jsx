@@ -4,6 +4,7 @@ import { ArrowRight, Loader2, MapPin } from 'lucide-react'
 
 import { api, ApiError } from '../lib/api.js'
 import { pick, useLang } from '../lib/i18n.jsx'
+import { mediaUrl } from '../lib/deploymentUrls.mjs'
 
 /**
  * Route /diem/:code — trang của một điểm tham quan (POI).
@@ -77,7 +78,7 @@ export default function PoiDetail() {
                 className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-cream"
               >
                 <div className="flex items-center gap-4">
-                  {a.image_url && <img src={a.image_url} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />}
+                  {a.image_url && <img src={mediaUrl(a.image_url)} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />}
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
                       {a.code}

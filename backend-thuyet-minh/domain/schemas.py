@@ -5,7 +5,7 @@ Gộp chung 1 file cho gọn theo đúng cấu trúc thư mục domain/ đã ch�
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 # ---------- Room ----------
@@ -269,8 +269,15 @@ class ArtifactPlayStat(BaseModel):
 # ---------- Auth (CMS) ----------
 
 class LoginRequest(BaseModel):
-    username: str
-    password: str
+    username: str = Field(min_length=1, max_length=50)
+    password: str = Field(min_length=1, max_length=72)
+
+    @field_validator("password")
+    @classmethod
+    def password_fits_bcrypt(cls, value: str) -> str:
+        if len(value.encode("utf-8")) > 72:
+            raise ValueError("Mật khẩu không được dài quá 72 byte UTF-8")
+        return value
 
 
 class TokenResponse(BaseModel):

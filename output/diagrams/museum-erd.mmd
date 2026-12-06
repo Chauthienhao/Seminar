@@ -1,0 +1,83 @@
+erDiagram
+    rooms ||--o{ pois : "room_id / RESTRICT"
+    pois ||--o{ artifacts : "poi_id / RESTRICT"
+    artifacts ||--o{ artifact_translations : "artifact_id / CASCADE"
+    tours ||--o{ tour_pois : "tour_id / CASCADE"
+    pois ||--o{ tour_pois : "poi_id / CASCADE"
+    artifacts |o--o{ play_logs : "artifact_id / SET NULL"
+    pois |o--o{ play_logs : "poi_id / SET NULL"
+    rooms {
+        VARCHAR(36) id PK
+        VARCHAR(50) code
+        VARCHAR(255) name_vi
+        VARCHAR(255) name_en
+        INT floor_no
+        INT map_x
+        INT map_y
+        INT map_w
+        INT map_h
+    }
+    pois {
+        VARCHAR(36) id PK
+        VARCHAR(50) code UK
+        VARCHAR(36) room_id FK
+        VARCHAR(20) poi_type
+        VARCHAR(255) name_vi
+        VARCHAR(255) name_en
+        TEXT description_vi
+        TEXT description_en
+        DOUBLE lat
+        DOUBLE lng
+        INT geofence_radius
+        INT map_x
+        INT map_y
+    }
+    artifacts {
+        VARCHAR(36) id PK
+        VARCHAR(50) code UK
+        VARCHAR(36) poi_id FK
+        VARCHAR(500) image_url
+        VARCHAR(100) period
+    }
+    artifact_translations {
+        VARCHAR(36) id PK
+        VARCHAR(36) artifact_id FK
+        VARCHAR(10) language_code
+        VARCHAR(255) title
+        TEXT transcript
+        VARCHAR(500) audio_url
+        INT audio_duration
+    }
+    tours {
+        VARCHAR(36) id PK
+        VARCHAR(255) title_vi
+        VARCHAR(255) title_en
+        TEXT description_vi
+        TEXT description_en
+        INT duration_minutes
+        VARCHAR(500) thumbnail_url
+    }
+    tour_pois {
+        VARCHAR(36) tour_id PK, FK
+        VARCHAR(36) poi_id PK, FK
+        INT step_order
+    }
+    play_logs {
+        VARCHAR(36) id PK
+        VARCHAR(36) artifact_id FK
+        VARCHAR(36) poi_id FK
+        VARCHAR(100) session_id
+        VARCHAR(50) trigger_method
+        VARCHAR(10) language_played
+        TIMESTAMP played_at
+        INT listen_duration
+    }
+    admins {
+        VARCHAR(36) id PK
+        VARCHAR(50) username UK
+        VARCHAR(255) password_hash
+        VARCHAR(100) full_name
+        VARCHAR(20) role
+        TIMESTAMP created_at
+        TIMESTAMP last_login
+    }

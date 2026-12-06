@@ -29,6 +29,11 @@ def get_current_user(
     if user is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Tài khoản không tồn tại")
 
+    # A token grants no CMS rights if the account's current database role was
+    # revoked/changed. Never trust a role claim from an older token.
+    if user.role not in {"SUPER_ADMIN", "STAFF"}:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Tài khoản không có quyền quản trị")
+
     return UserOut.model_validate(user)
 
 

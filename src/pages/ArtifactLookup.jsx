@@ -5,6 +5,7 @@ import { Search, ScanLine, ArrowRight, Loader2 } from 'lucide-react'
 import QrScannerModal from '../components/QrScannerModal.jsx'
 import { api, ApiError } from '../lib/api.js'
 import { useLang } from '../lib/i18n.jsx'
+import { mediaUrl } from '../lib/deploymentUrls.mjs'
 
 const DEBOUNCE_MS = 350
 
@@ -153,7 +154,7 @@ export default function ArtifactLookup() {
               >
                 <div className="flex items-center gap-4">
                   {a.image_url && (
-                    <img src={a.image_url} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                    <img src={mediaUrl(a.image_url)} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                   )}
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">

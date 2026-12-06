@@ -11,7 +11,7 @@ export default function MuseumMap() {
   return (
     <section
       className="relative isolate z-0 w-full"
-      style={{ height: 'calc(100dvh - 65px)', minHeight: 360 }}
+      style={{ width: '100%', height: '70vh', minHeight: 400 }}
       aria-label={t('map.ariaLabel')}
     >
       <ArtifactMapPage loadPois={loadPois} height="100%" />
