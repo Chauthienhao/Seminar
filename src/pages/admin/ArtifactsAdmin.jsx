@@ -3,6 +3,7 @@ import { ExternalLink, Loader2, Pencil, Plus, Search, Square, Trash2, Upload, Vo
 
 import { api } from '../../lib/api.js'
 import { adminApi } from '../../lib/adminApi.js'
+import { mediaUrl } from '../../lib/deploymentUrls.mjs'
 import Modal from './components/Modal.jsx'
 import { useConfirm, useToast } from './components/Feedback.jsx'
 import {
@@ -282,7 +283,7 @@ function ImageField({ value, onChange }) {
         <div className="mt-2 flex items-start gap-3">
           <img
             key={value}
-            src={value}
+            src={mediaUrl(value)}
             alt="Ảnh xem trước"
             className="h-20 w-20 rounded-lg border border-ink/10 bg-sand/40 object-cover"
             onError={(e) => (e.currentTarget.style.visibility = 'hidden')}
@@ -649,7 +650,7 @@ function AudioPreviewButton({ artifactId, lang }) {
     try {
       const detail = await api.getArtifact(artifactId, lang)
       source = detail.translation.audio_source
-      const audio = new Audio(detail.translation.audio_url)
+      const audio = new Audio(mediaUrl(detail.translation.audio_url))
       audioRef.current = audio
       audio.onended = () => setState('idle')
       await audio.play() // bị reject với NotSupportedError nếu không tải được nguồn audio

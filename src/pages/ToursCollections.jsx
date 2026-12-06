@@ -4,6 +4,7 @@ import { Search, Clock, MapPin, Loader2, ChevronDown } from 'lucide-react'
 
 import { api } from '../lib/api.js'
 import { pick, useLang } from '../lib/i18n.jsx'
+import { mediaUrl } from '../lib/deploymentUrls.mjs'
 
 export default function ToursCollections() {
   const [query, setQuery] = useState('')
@@ -104,7 +105,7 @@ export default function ToursCollections() {
                   <div className="aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-sand sm:w-40">
                     {tour.thumbnail_url && (
                       <img
-                        src={tour.thumbnail_url}
+                        src={mediaUrl(tour.thumbnail_url)}
                         alt={tour.title}
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />

@@ -5,6 +5,7 @@ import { Play, Pause, RotateCcw, RotateCw, Heart, Share2, ChevronDown, Loader2 }
 import { api, ApiError } from '../lib/api.js'
 import { getSessionId } from '../lib/session.js'
 import { pick, useLang } from '../lib/i18n.jsx'
+import { mediaUrl } from '../lib/deploymentUrls.mjs'
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return '0:00'
@@ -30,6 +31,7 @@ export default function ArtifactDetail() {
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
+  const [audioError, setAudioError] = useState(null)
   const hasLoggedPlay = useRef(false)
 
   // GET /api/artifacts/{id}?lang=... — gọi lại mỗi khi đổi id (chuyển hiện vật) hoặc đổi ngôn ngữ.
@@ -42,6 +44,7 @@ export default function ArtifactDetail() {
     setPlaying(false)
     setCurrentTime(0)
     setDuration(0)
+    setAudioError(null)
     hasLoggedPlay.current = false
     api
       .getArtifact(id, lang)
@@ -55,13 +58,19 @@ export default function ArtifactDetail() {
     }
   }, [id, lang])
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     const audioEl = audioRef.current
     if (!audioEl) return
     if (playing) {
       audioEl.pause()
     } else {
-      audioEl.play()
+      try {
+        await audioEl.play()
+        setAudioError(null)
+      } catch {
+        setAudioError('Không phát được âm thanh. Vui lòng thử lại hoặc liên hệ người quản trị.')
+        return
+      }
       // Ghi log lượt phát CHỈ MỘT LẦN cho mỗi lần tải trang (POST /api/play-logs)
       if (!hasLoggedPlay.current && artifact) {
         hasLoggedPlay.current = true
@@ -129,7 +138,7 @@ export default function ArtifactDetail() {
         <div>
           <div className="overflow-hidden rounded-2xl border border-ink/10 bg-sand">
             {artifact.image_url && (
-              <img src={artifact.image_url} alt={translation.title} className="aspect-[4/3] w-full object-contain" />
+              <img src={mediaUrl(artifact.image_url)} alt={translation.title} className="aspect-[4/3] w-full object-contain" />
             )}
           </div>
 
@@ -137,14 +146,16 @@ export default function ArtifactDetail() {
           <div className="mt-5 rounded-2xl border border-ink/10 bg-paper p-5">
             <audio
               ref={audioRef}
-              src={translation.audio_url}
+              src={mediaUrl(translation.audio_url)}
               preload="metadata"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               onEnded={() => setPlaying(false)}
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+              onError={() => setAudioError('Không tải được âm thanh. Vui lòng thử lại hoặc liên hệ người quản trị.')}
             />
+            {audioError && <p role="alert" className="mb-3 text-sm text-maroon">{audioError}</p>}
 
             <div className="flex items-center justify-between">
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-maroon">

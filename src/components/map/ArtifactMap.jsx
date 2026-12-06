@@ -1,13 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { MapContainer, Marker, Polygon, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
+import { Circle, MapContainer, Marker, Polyline, Polygon, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './ArtifactMap.css';
+import { mediaUrl } from '../../lib/deploymentUrls.mjs';
+import { api } from '../../lib/api.js';
+import { getSessionId } from '../../lib/session.js';
 import {
   coordinateSignature,
   normalizePois,
   shortDescription,
+  spreadOverlappingPoints,
 } from './artifactMapData.mjs';
 import {
   isInMuseum,
@@ -20,16 +24,23 @@ import {
   TILE_MAX_ZOOM,
 } from './museumMapConfig.mjs';
 import {
-  DEFAULT_ICON,
   OUTSIDE_MUSEUM,
-  SELECTED_ICON,
   TILE_ATTRIBUTION,
   TILE_URL,
+  VISITOR_DEFAULT_ICON,
+  VISITOR_SELECTED_ICON,
   updateMuseumLimits,
 } from './museumMapLeaflet.js';
 import { pick, useLang } from '../../lib/i18n.jsx';
 
 const EMPTY_POIS = [];
+const MAX_GPS_ACCURACY_METERS = 50;
+const LOCATION_ICON = L.divIcon({
+  className: 'artifact-map-user-location',
+  html: '<span class="artifact-map-user-location-dot"></span>',
+  iconSize: [40, 40],
+  iconAnchor: [20, 20],
+});
 
 function focusArtifacts(map, points) {
   if (!points.length) {
@@ -67,30 +78,76 @@ function FitArtifactBounds({ points }) {
   return null;
 }
 
-function MuseumResetControl({ points }) {
-  const map = useMap();
-  const { t } = useLang();
+function GpsTracker({ tracking, onLocation, onError }) {
+  const callbacks = useRef({ onLocation, onError });
+
   useEffect(() => {
-    const control = L.control({ position: 'topright' });
-    control.onAdd = () => {
-      const container = L.DomUtil.create('div', 'leaflet-bar artifact-map-reset');
-      const button = L.DomUtil.create('button', '', container);
-      button.type = 'button';
-      button.textContent = t('map.resetButton');
-      button.title = t('map.resetTitle');
-      L.DomEvent.disableClickPropagation(container);
-      L.DomEvent.disableScrollPropagation(container);
-      L.DomEvent.on(button, 'click', () => {
-        map.closePopup();
-        updateMuseumLimits(map);
-        focusArtifacts(map, points);
-      });
-      return container;
-    };
-    control.addTo(map);
-    return () => control.remove();
-  }, [map, points, t]);
+    callbacks.current = { onLocation, onError };
+  }, [onLocation, onError]);
+
+  useEffect(() => {
+    if (!tracking) return undefined;
+    if (!navigator.geolocation) {
+      callbacks.current.onError({ code: 0, message: 'unsupported' });
+      return undefined;
+    }
+
+    const watchId = navigator.geolocation.watchPosition(
+      ({ coords }) => callbacks.current.onLocation(coords),
+      error => callbacks.current.onError(error),
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 },
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, [tracking]);
+
   return null;
+}
+
+function GpsMarker({ location, poiPoints, poiSignature }) {
+  const map = useMap();
+  const gpsCentered = useRef(false);
+  const focusedPoiSignature = useRef(null);
+
+  const fitLocationAndPois = () => {
+    if (!location) return;
+    if (!poiPoints.length) {
+      map.setView([location.lat, location.lng], Math.max(map.getMinZoom(), 16), { animate: false });
+      return;
+    }
+    map.fitBounds(L.latLngBounds([[location.lat, location.lng], ...poiPoints]), {
+      padding: [96, 96],
+      maxZoom: Math.max(map.getMinZoom(), MUSEUM_FOCUS_ZOOM),
+      animate: false,
+    });
+  };
+
+  useEffect(() => {
+    if (!location) return;
+    if (!gpsCentered.current || focusedPoiSignature.current !== poiSignature) {
+      fitLocationAndPois();
+      focusedPoiSignature.current = poiSignature;
+      gpsCentered.current = true;
+    }
+  }, [location, map, poiPoints, poiSignature]);
+
+  useEffect(() => {
+    if (!location) return undefined;
+    const keepGpsVisible = () => {
+      if (!map.getBounds().contains([location.lat, location.lng])) fitLocationAndPois();
+    };
+    map.on('zoomend', keepGpsVisible);
+    return () => map.off('zoomend', keepGpsVisible);
+  }, [location, map, poiPoints, poiSignature]);
+
+  if (!location) return null;
+  return <>
+    <Circle
+      center={[location.lat, location.lng]}
+      radius={location.accuracy}
+      pathOptions={{ color: '#2878ce', fillColor: '#2878ce', fillOpacity: 0.15, weight: 1 }}
+    />
+    <Marker position={[location.lat, location.lng]} icon={LOCATION_ICON} title="Vị trí của bạn" zIndexOffset={2000} />
+  </>;
 }
 
 function MuseumPopupBounds() {
@@ -163,7 +220,7 @@ function ArtifactImage({ artifact }) {
   if (!artifact.image_url || failed) {
     return <div className="artifact-map-image-placeholder">{t('map.noImage')}</div>;
   }
-  return <img className="artifact-map-image" src={artifact.image_url} alt={artifact.title}
+  return <img className="artifact-map-image" src={mediaUrl(artifact.image_url)} alt={artifact.title}
     loading="lazy" onError={() => setFailed(true)} />;
 }
 
@@ -196,7 +253,7 @@ function PoiPopup({ poi }) {
   );
 }
 
-function PoiMarker({ poi, selectedId, onSelect }) {
+function PoiMarker({ poi, position, selectedId, onSelect }) {
   const markerRef = useRef(null);
   const selected = selectedId === poi.id;
   useEffect(() => {
@@ -208,8 +265,8 @@ function PoiMarker({ poi, selectedId, onSelect }) {
     element.setAttribute('data-poi-lng', String(poi.lng));
   }, [poi.id, poi.lat, poi.lng, selected]);
   return (
-    <Marker ref={markerRef} position={[poi.lat, poi.lng]} title={poi.title}
-      alt={poi.title} icon={selected ? SELECTED_ICON : DEFAULT_ICON}
+    <Marker ref={markerRef} position={position} title={poi.title}
+      alt={poi.title} icon={selected ? VISITOR_SELECTED_ICON : VISITOR_DEFAULT_ICON}
       zIndexOffset={selected ? 1000 : 0}
       eventHandlers={{ click: () => onSelect(poi.id) }}>
       <Tooltip className="artifact-map-tooltip" direction="auto">{poi.title}</Tooltip>
@@ -218,6 +275,43 @@ function PoiMarker({ poi, selectedId, onSelect }) {
       </Popup>
     </Marker>
   );
+}
+
+function SpreadPoiMarkers({ pois, selectedId, onSelect }) {
+  const map = useMap();
+  const [positions, setPositions] = useState({});
+
+  useEffect(() => {
+    const updatePositions = () => {
+      const spread = spreadOverlappingPoints(pois.map(poi => {
+        const point = map.latLngToContainerPoint([poi.lat, poi.lng]);
+        return { id: poi.id, x: point.x, y: point.y };
+      }));
+      setPositions(Object.fromEntries(spread.map(point => [point.id, {
+        position: map.containerPointToLatLng([point.displayX, point.displayY]),
+        displaced: point.displaced,
+      }])));
+    };
+
+    updatePositions();
+    map.on('zoomend moveend resize', updatePositions);
+    return () => map.off('zoomend moveend resize', updatePositions);
+  }, [map, pois]);
+
+  return <>
+    {pois.map(poi => {
+      const display = positions[poi.id];
+      const position = display?.position ?? [poi.lat, poi.lng];
+      return <React.Fragment key={poi.id}>
+        {display?.displaced && <Polyline
+          positions={[[poi.lat, poi.lng], position]}
+          pathOptions={{ color: '#435363', opacity: 0.75, weight: 2 }}
+          interactive={false}
+        />}
+        <PoiMarker poi={poi} position={position} selectedId={selectedId} onSelect={onSelect} />
+      </React.Fragment>;
+    })}
+  </>;
 }
 
 /**
@@ -232,9 +326,129 @@ export default function ArtifactMap({ pois = EMPTY_POIS, loading = false, error 
   // or receiving a reordered response never refits.
   const points = useMemo(() => signature ? signature.split('|').map(pair => pair.split(',').map(Number)) : [], [signature]);
   const [selectedId, setSelectedId] = useState(null);
+  const [location, setLocation] = useState(null);
+  const [gpsErrorMessage, setGpsErrorMessage] = useState('');
+  const [audioMessage, setAudioMessage] = useState('');
+  const [audioBlocked, setAudioBlocked] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef(null);
+  const pendingAudioRef = useRef(null);
+  const playedPoiIdsRef = useRef(new Set());
+  const checkingRef = useRef(false);
+  const lastCheckRef = useRef(0);
+  const requestIdRef = useRef(0);
+
   useEffect(() => {
     if (selectedId !== null && !normalized.some(item => item.id === selectedId)) setSelectedId(null);
   }, [normalized, selectedId]);
+
+  const logGeofencePlay = pending => {
+    api.logPlay({
+      artifact_id: pending.artifactId,
+      session_id: getSessionId(),
+      trigger_method: 'GEOFENCE',
+      language_played: pending.languagePlayed,
+    }).catch(() => {
+      // Analytics failures must not interrupt audio playback.
+    });
+  };
+
+  const playPendingAudio = async () => {
+    const pending = pendingAudioRef.current;
+    if (!pending) return;
+
+    try {
+      await pending.audio.play();
+      setPlaying(true);
+      setAudioBlocked(false);
+      setAudioMessage(t('map.audioPlaying', { poi: pending.poiTitle }));
+      if (!playedPoiIdsRef.current.has(pending.poiId)) {
+        playedPoiIdsRef.current.add(pending.poiId);
+        logGeofencePlay(pending);
+      }
+    } catch (playError) {
+      setPlaying(false);
+      setAudioBlocked(true);
+      setAudioMessage(playError?.name === 'NotAllowedError'
+        ? t('map.audioTapToPlay')
+        : t('map.audioFailed'));
+    }
+  };
+
+  const handleGpsPosition = async coords => {
+    const current = {
+      lat: coords.latitude,
+      lng: coords.longitude,
+      accuracy: coords.accuracy,
+    };
+    setLocation(current);
+    setGpsErrorMessage('');
+
+    if (current.accuracy > MAX_GPS_ACCURACY_METERS) {
+      return;
+    }
+    if (checkingRef.current || Date.now() - lastCheckRef.current < 5000) return;
+
+    checkingRef.current = true;
+    lastCheckRef.current = Date.now();
+    const requestId = ++requestIdRef.current;
+    try {
+      const poi = await api.findNearbyPoi(current.lat, current.lng, lang);
+      if (requestId !== requestIdRef.current) return;
+      if (!poi || !isInMuseum(poi) || !poi.artifacts?.length || playedPoiIdsRef.current.has(poi.id)) {
+        return;
+      }
+      if (pendingAudioRef.current?.poiId === poi.id) return;
+
+      const artifact = await api.getArtifact(poi.artifacts[0].id, lang);
+      if (requestId !== requestIdRef.current) return;
+      const src = mediaUrl(artifact.translation.audio_url);
+      if (!src) throw new Error(t('map.audioFailed'));
+
+      audioRef.current?.pause();
+      const audio = new Audio(src);
+      audio.preload = 'auto';
+      audio.onended = () => {
+        setPlaying(false);
+        setAudioMessage('');
+      };
+      audio.onerror = () => {
+        setPlaying(false);
+        setAudioMessage(t('map.audioFailed'));
+      };
+      audioRef.current = audio;
+      pendingAudioRef.current = {
+        audio,
+        poiId: poi.id,
+        poiTitle: (lang === 'en' && poi.name_en) || poi.name_vi || poi.code,
+        artifactId: artifact.id,
+        languagePlayed: artifact.translation.language_code,
+      };
+      await playPendingAudio();
+    } catch (playError) {
+      if (requestId === requestIdRef.current) {
+        setAudioMessage(playError.message || t('map.audioFailed'));
+      }
+    } finally {
+      checkingRef.current = false;
+    }
+  };
+
+  const handleGpsError = error => {
+    const key = error.code === 0
+      ? 'gpsUnsupported'
+      : error.code === 1
+        ? 'gpsPermissionDenied'
+        : error.code === 2
+          ? 'gpsUnavailable'
+          : 'gpsTimeout';
+    setGpsErrorMessage(t(`map.${key}`));
+  };
+
+  useEffect(() => () => {
+    requestIdRef.current += 1;
+    audioRef.current?.pause();
+  }, []);
 
   return (
     <section className="artifact-map" style={{ height }} aria-label={t('map.ariaLabel')} aria-busy={loading}>
@@ -250,11 +464,27 @@ export default function ArtifactMap({ pois = EMPTY_POIS, loading = false, error 
         <Polygon positions={OUTSIDE_MUSEUM} stroke={false} fillColor="#edf0eb" fillOpacity={1}
           fillRule="evenodd" interactive={false} />
         <FitArtifactBounds points={points} />
-        <MuseumResetControl points={points} />
         <MuseumPopupBounds />
-        {normalized.map(poi => <PoiMarker key={poi.id} poi={poi}
-          selectedId={selectedId} onSelect={setSelectedId} />)}
+        <GpsTracker
+          tracking
+          onLocation={handleGpsPosition}
+          onError={handleGpsError}
+        />
+        <GpsMarker location={location} poiPoints={points} poiSignature={signature} />
+        <SpreadPoiMarkers pois={normalized} selectedId={selectedId} onSelect={setSelectedId} />
       </MapContainer>
+      {gpsErrorMessage && <p className="artifact-map-gps-error" role="alert">{gpsErrorMessage}</p>}
+      {(audioMessage || audioBlocked || playing) && <div className="artifact-map-audio-controls">
+        {audioMessage && <p className="artifact-map-audio-status" role="status">{audioMessage}</p>}
+        <div>
+          {audioBlocked && <button type="button" onClick={playPendingAudio}>{t('map.tapToPlay')}</button>}
+          {playing && <button type="button" onClick={() => {
+            audioRef.current?.pause();
+            setPlaying(false);
+            setAudioMessage('');
+          }}>{t('map.pauseAudio')}</button>}
+        </div>
+      </div>}
       {loading && <div className="artifact-map-message" role="status">{t('map.loading')}</div>}
       {!loading && error && <div className="artifact-map-message is-error" role="alert">
         <span>{t('map.loadFailed')}</span>

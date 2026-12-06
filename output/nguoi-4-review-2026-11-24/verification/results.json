@@ -1,0 +1,48 @@
+{
+  "reviewDate": "2026-11-24",
+  "sourcePath": "src/pages/ToursCollections.jsx",
+  "sourceSha256": "3a295c23ef63ee24be63795ccd8b6ddd65921b7ab31e9f917a1eb7463c7c0ec7",
+  "method": "Actual source handler with modeled React state/API; render conditions evaluated without mounting React; no real network requests",
+  "observations": [
+    {
+      "case": "Failed first open, collapse, reopen: no retry",
+      "calls": 1,
+      "state": {
+        "expandedId": "tour1",
+        "stopsByTour": {
+          "tour1": []
+        },
+        "loadingStops": null
+      }
+    },
+    {
+      "case": "A completes while B remains pending: B meets no-stops render condition",
+      "bShowsEmpty": true,
+      "state": {
+        "expandedId": "B",
+        "stopsByTour": {
+          "A": [
+            {
+              "step_order": 1,
+              "poi": {
+                "id": "p"
+              }
+            }
+          ]
+        },
+        "loadingStops": null
+      }
+    },
+    {
+      "case": "Late failed old request overwrites successful newer cache",
+      "requests": 2,
+      "state": {
+        "expandedId": "tour1",
+        "stopsByTour": {
+          "tour1": []
+        },
+        "loadingStops": null
+      }
+    }
+  ]
+}

@@ -18,6 +18,8 @@ class AuthService:
         user = self.users.get_by_username(payload.username)
         if user is None or not verify_password(payload.password, user.password_hash):
             raise InvalidCredentialsError("Sai tên đăng nhập hoặc mật khẩu")
+        if user.role not in {"SUPER_ADMIN", "STAFF"}:
+            raise InvalidCredentialsError("Tài khoản không có quyền quản trị")
 
         self.users.update_last_login(user)
         token = create_access_token(subject=user.id, extra_claims={"role": user.role})

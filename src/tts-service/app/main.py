@@ -19,6 +19,9 @@ app = FastAPI(
     title="TTS Service",
     description="Microservice tổng hợp giọng nói đa ngôn ngữ cho hệ thống thuyết minh tự động",
     version="0.1.0",
+    docs_url=None if settings.ENV == "production" else "/docs",
+    redoc_url=None if settings.ENV == "production" else "/redoc",
+    openapi_url=None if settings.ENV == "production" else "/openapi.json",
 )
 
 app.add_middleware(
@@ -31,7 +34,9 @@ app.add_middleware(
 
 
 @app.get("/health", tags=["health"])
-def health_check():
+def health_check(response: Response):
+    if settings.DEMO_INSTANCE_ID:
+        response.headers["X-Demo-Instance"] = settings.DEMO_INSTANCE_ID
     return {"status": "ok", "env": settings.ENV}
 
 
@@ -50,7 +55,7 @@ def synthesize_speech(
 
     try:
         audio_bytes = synthesize(text, lang)
-    except Exception as exc:  # gTTS có thể lỗi khi mất mạng hoặc bị giới hạn tốc độ
-        raise HTTPException(status_code=502, detail=f"Không thể tổng hợp giọng nói: {exc}")
+    except Exception:  # gTTS có thể lỗi khi mất mạng hoặc bị giới hạn tốc độ
+        raise HTTPException(status_code=502, detail="Không thể tổng hợp giọng nói lúc này.")
 
     return Response(content=audio_bytes, media_type="audio/mpeg")

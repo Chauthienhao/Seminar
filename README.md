@@ -1,5 +1,25 @@
 # Bảo tàng Thành phố Hồ Chí Minh — Audio Guide & Digital Map
 
+## Demo qua Internet bằng Tailscale Funnel trên Windows
+
+Hướng dẫn triển khai, bật/tắt và kiểm thử: [docs/TAILSCALE-FUNNEL.md](docs/TAILSCALE-FUNNEL.md).
+Bản demo dùng frontend đã build và API chung `127.0.0.1:8000`; TTS ở `127.0.0.1:8001`,
+MySQL giữ nguyên trên máy chủ. Funnel chỉ chuyển tiếp HTTPS đến cổng 8000.
+Điện thoại/laptop truy cập URL HTTPS không cần Tailscale, VPN hoặc chung Wi-Fi.
+
+```powershell
+.\scripts\Initialize-LocalDemo.ps1
+.\scripts\Start-LocalDemo.ps1
+# Chỉ sau khi đồng ý công khai, đăng nhập Tailscale và đổi mật khẩu admin mẫu:
+.\scripts\Start-Funnel.ps1 -Publish
+# Tắt chia sẻ và ứng dụng:
+.\scripts\Stop-Funnel.ps1
+.\scripts\Stop-LocalDemo.ps1
+```
+
+Không chạy lại `DB.sql`, `seed_data.sql` hoặc xoá database khi cấu hình Funnel trên máy đã có dữ liệu.
+Đường dẫn `/api`, `/uploads`, âm thanh và QR dùng chung HTTPS origin; không công khai cổng database/TTS.
+
 Hệ thống thuyết minh tự động song ngữ (Việt – Anh), gồm 3 phần chạy riêng:
 
 | Phần | Thư mục | Cổng | Công nghệ |
@@ -42,12 +62,12 @@ npm run dev
 ## Địa chỉ sử dụng
 
 - Trang khách tham quan: http://localhost:5173
-- Trang quản trị: http://localhost:5173/admin (mặc định `admin` / `Admin@123`, đổi bằng `python create_admin.py --password "..."`)
+- Trang quản trị: http://localhost:5173/admin (tạo tài khoản bằng `python create_admin.py`; đổi mật khẩu tài khoản có sẵn bằng `python create_admin.py --update-existing`, nhập mật khẩu ẩn theo lời nhắc)
 - Tài liệu API: http://localhost:8000/docs
 
 ## Cho người ngoài truy cập qua Tailscale Funnel
 
-Chỉ cần public cổng 5173: Vite proxy `/api`, `/uploads` sang backend (8000) và `/tts` sang TTS (8001).
+Khi dùng Vite ở chế độ phát triển, chỉ cần public cổng 5173: Vite proxy `/api`, `/uploads` sang backend (8000); link `/tts` cũ cũng được chuyển qua API `/api/tts` trước khi gọi TTS (8001).
 
 1. Cài Tailscale cho Windows (https://tailscale.com/download) và đăng nhập.
 2. Trên https://login.tailscale.com/admin: bật **MagicDNS** và **HTTPS Certificates** (mục DNS); bật quyền **Funnel** (lần đầu chạy lệnh ở bước 4, Tailscale sẽ đưa link để bật).
@@ -62,7 +82,7 @@ Chỉ cần public cổng 5173: Vite proxy `/api`, `/uploads` sang backend (8000
 5. Tạo file `.env` ở thư mục gốc với `VITE_PUBLIC_URL=https://<tên-máy>.<tailnet>.ts.net`, rồi chạy lại `npm run dev` để mã QR in ra dùng link này.
 6. Tắt public: `tailscale funnel --https=443 off` (hoặc `tailscale funnel reset`).
 
-Lưu ý: trang `/admin` cũng ra Internet, nên đổi `SECRET_KEY` trong `backend-thuyet-minh/.env` và mật khẩu admin (`python create_admin.py --password "..."`). Web chỉ truy cập được khi máy này đang bật và các service đang chạy.
+Lưu ý: trang `/admin` cũng ra Internet, nên đổi `SECRET_KEY` trong `backend-thuyet-minh/.env` và mật khẩu admin (`python create_admin.py --update-existing`, nhập mật khẩu ẩn theo lời nhắc). Web chỉ truy cập được khi máy này đang bật và các service đang chạy.
 
 ## Mã QR điểm tham quan (POI)
 

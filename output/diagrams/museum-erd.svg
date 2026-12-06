@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1550" viewBox="0 0 1360 1550">
+<rect width="1360" height="1550" fill="#f7f9fc"/>
+<text x="30" y="24" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#182638">ERD | MUSEUM AUDIO GUIDE</text>
+<text x="30" y="78" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#5c6b7c">8 bảng  /  7 khóa ngoại  /  Đối chiếu trực tiếp DB.sql</text>
+<polyline points="410,215 475,215" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="420.0,205.0 420.0,225.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="428.0,205.0 428.0,225.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="460.0,215.0 475.0,226.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="460.0,215.0 475.0,204.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="448.0" cy="215.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="855,280 920,280" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="865.0,270.0 865.0,290.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="873.0,270.0 873.0,290.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="905.0,280.0 920.0,291.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="905.0,280.0 920.0,269.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="893.0" cy="280.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="1110,359 1110,500" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1120.0,369.0 1100.0,369.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1120.0,377.0 1100.0,377.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1110.0,485.0 1099.0,500.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1110.0,485.0 1121.0,500.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="1110.0" cy="473.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="410,835 475,835" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="420.0,825.0 420.0,845.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="428.0,825.0 428.0,845.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="460.0,835.0 475.0,846.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="460.0,835.0 475.0,824.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="448.0" cy="835.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="665,607 665,775" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="675.0,617.0 655.0,617.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="675.0,625.0 655.0,625.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="665.0,760.0 654.0,775.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="665.0,760.0 676.0,775.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="665.0" cy="748.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="855,555 885,555 885,1005 1030,1005 1030,1040" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="865.0,545.0 865.0,565.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="879.0" cy="555.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="1030.0,1025.0 1019.0,1040.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1030.0,1025.0 1041.0,1040.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="1030.0" cy="1013.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="1300,215 1330,215 1330,1155 1300,1155" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1310.0,205.0 1310.0,225.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="1324.0" cy="215.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<polyline points="1315.0,1155.0 1300.0,1144.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="1315.0,1155.0 1300.0,1166.0" fill="none" stroke="#667b93" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="1327.0" cy="1155.0" r="6" fill="#f7f9fc" stroke="#667b93" stroke-width="2.4"/>
+<rect x="33" y="136" width="380" height="351" rx="10" fill="#e5ebf3"/>
+<rect x="30" y="132" width="380" height="351" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="30" y="132" width="380" height="56" rx="10" fill="#1765a3"/>
+<rect x="30" y="178" width="380" height="10" rx="0" fill="#1765a3"/>
+<text x="46" y="146" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">rooms</text>
+<text x="45" y="196" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="371.0" y="200" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">PK</text>
+<rect x="32" y="224" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="227" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">code</text>
+<text x="45" y="258" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">name_vi</text>
+<rect x="32" y="286" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="289" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">name_en</text>
+<text x="45" y="320" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">floor_no</text>
+<rect x="32" y="348" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="351" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">map_x</text>
+<text x="45" y="382" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">map_y</text>
+<rect x="32" y="410" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="413" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">map_w</text>
+<text x="45" y="444" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">map_h</text>
+<rect x="478" y="136" width="380" height="475" rx="10" fill="#e5ebf3"/>
+<rect x="475" y="132" width="380" height="475" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="475" y="132" width="380" height="56" rx="10" fill="#1765a3"/>
+<rect x="475" y="178" width="380" height="10" rx="0" fill="#1765a3"/>
+<text x="491" y="146" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">pois</text>
+<text x="490" y="196" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="816.0" y="200" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">PK</text>
+<rect x="477" y="224" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="227" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">code</text>
+<text x="814.0" y="231" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">UQ</text>
+<text x="490" y="258" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">room_id</text>
+<text x="817.0" y="262" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">FK</text>
+<rect x="477" y="286" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="289" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">poi_type</text>
+<text x="490" y="320" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">name_vi</text>
+<rect x="477" y="348" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="351" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">name_en</text>
+<text x="490" y="382" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">description_vi</text>
+<rect x="477" y="410" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="413" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">description_en</text>
+<text x="490" y="444" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">lat</text>
+<rect x="477" y="472" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="475" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">lng</text>
+<text x="490" y="506" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">geofence_radius</text>
+<rect x="477" y="534" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="537" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">map_x</text>
+<text x="490" y="568" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">map_y</text>
+<rect x="923" y="136" width="380" height="227" rx="10" fill="#e5ebf3"/>
+<rect x="920" y="132" width="380" height="227" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="920" y="132" width="380" height="56" rx="10" fill="#1765a3"/>
+<rect x="920" y="178" width="380" height="10" rx="0" fill="#1765a3"/>
+<text x="936" y="146" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">artifacts</text>
+<text x="935" y="196" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="1261.0" y="200" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">PK</text>
+<rect x="922" y="224" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="227" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">code</text>
+<text x="1259.0" y="231" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">UQ</text>
+<text x="935" y="258" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">poi_id</text>
+<text x="1262.0" y="262" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#1765a3">FK</text>
+<rect x="922" y="286" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="289" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">image_url</text>
+<text x="935" y="320" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">period</text>
+<rect x="923" y="504" width="380" height="289" rx="10" fill="#e5ebf3"/>
+<rect x="920" y="500" width="380" height="289" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="920" y="500" width="380" height="56" rx="10" fill="#0c7773"/>
+<rect x="920" y="546" width="380" height="10" rx="0" fill="#0c7773"/>
+<text x="936" y="514" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">artifact_translations</text>
+<text x="935" y="564" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="1261.0" y="568" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0c7773">PK</text>
+<rect x="922" y="592" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="595" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">artifact_id</text>
+<text x="1262.0" y="599" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0c7773">FK</text>
+<text x="935" y="626" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">language_code</text>
+<rect x="922" y="654" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="657" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">title</text>
+<text x="935" y="688" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">transcript</text>
+<rect x="922" y="716" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="719" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">audio_url</text>
+<text x="935" y="750" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">audio_duration</text>
+<rect x="33" y="704" width="380" height="289" rx="10" fill="#e5ebf3"/>
+<rect x="30" y="700" width="380" height="289" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="30" y="700" width="380" height="56" rx="10" fill="#0c7773"/>
+<rect x="30" y="746" width="380" height="10" rx="0" fill="#0c7773"/>
+<text x="46" y="714" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">tours</text>
+<text x="45" y="764" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="371.0" y="768" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0c7773">PK</text>
+<rect x="32" y="792" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="795" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">title_vi</text>
+<text x="45" y="826" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">title_en</text>
+<rect x="32" y="854" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="857" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">description_vi</text>
+<text x="45" y="888" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">description_en</text>
+<rect x="32" y="916" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="919" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">duration_minutes</text>
+<text x="45" y="950" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">thumbnail_url</text>
+<rect x="478" y="779" width="380" height="165" rx="10" fill="#e5ebf3"/>
+<rect x="475" y="775" width="380" height="165" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="475" y="775" width="380" height="56" rx="10" fill="#0c7773"/>
+<rect x="475" y="821" width="380" height="10" rx="0" fill="#0c7773"/>
+<text x="491" y="789" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">tour_pois</text>
+<text x="490" y="839" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">tour_id</text>
+<text x="787.0" y="843" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0c7773">PK/FK</text>
+<rect x="477" y="867" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="490" y="870" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">poi_id</text>
+<text x="787.0" y="874" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#0c7773">PK/FK</text>
+<text x="490" y="901" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">step_order</text>
+<rect x="923" y="1044" width="380" height="320" rx="10" fill="#e5ebf3"/>
+<rect x="920" y="1040" width="380" height="320" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="920" y="1040" width="380" height="56" rx="10" fill="#65508d"/>
+<rect x="920" y="1086" width="380" height="10" rx="0" fill="#65508d"/>
+<text x="936" y="1054" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">play_logs</text>
+<text x="935" y="1104" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="1261.0" y="1108" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#65508d">PK</text>
+<rect x="922" y="1132" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="1135" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">artifact_id</text>
+<text x="1262.0" y="1139" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#65508d">FK</text>
+<text x="935" y="1166" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#1765a3">poi_id</text>
+<text x="1262.0" y="1170" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#65508d">FK</text>
+<rect x="922" y="1194" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="1197" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">session_id</text>
+<text x="935" y="1228" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">trigger_method</text>
+<rect x="922" y="1256" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="1259" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">language_played</text>
+<text x="935" y="1290" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">played_at</text>
+<rect x="922" y="1318" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="935" y="1321" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">listen_duration</text>
+<rect x="33" y="1104" width="380" height="289" rx="10" fill="#e5ebf3"/>
+<rect x="30" y="1100" width="380" height="289" rx="10" fill="#ffffff" stroke="#cdd8e6" stroke-width="2"/>
+<rect x="30" y="1100" width="380" height="56" rx="10" fill="#65508d"/>
+<rect x="30" y="1146" width="380" height="10" rx="0" fill="#65508d"/>
+<text x="46" y="1114" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#ffffff">admins</text>
+<text x="45" y="1164" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">id</text>
+<text x="371.0" y="1168" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#65508d">PK</text>
+<rect x="32" y="1192" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="1195" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">username</text>
+<text x="369.0" y="1199" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#65508d">UQ</text>
+<text x="45" y="1226" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">password_hash</text>
+<rect x="32" y="1254" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="1257" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">full_name</text>
+<text x="45" y="1288" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">role</text>
+<rect x="32" y="1316" width="376" height="31" rx="0" fill="#f4f7fb"/>
+<text x="45" y="1319" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">created_at</text>
+<text x="45" y="1350" dominant-baseline="text-before-edge" font-family="Consolas, monospace" font-size="25.5" font-weight="400" fill="#182638">last_login</text>
+<text x="30" y="1402" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#5c6b7c">Không có khóa ngoại liên kết.</text>
+<rect x="30" y="1435" width="1270" height="93" rx="10" fill="#eaf0f7"/>
+<text x="46" y="1448" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#182638">PK: khóa chính   FK: khóa ngoại   UQ: duy nhất</text>
+<text x="46" y="1483" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#5c6b7c">Quan hệ:  || đúng 1      O| 0..1      O&lt; 0..N</text>
+</svg>

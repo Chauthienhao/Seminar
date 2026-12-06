@@ -64,6 +64,67 @@ export function normalizePois(input, lang = 'vi') {
 
 export const coordinateKey = point => `${point.lat},${point.lng}`;
 
+/** Spread POIs that would overlap on screen; original x/y remain available for connector lines. */
+export function spreadOverlappingPoints(points, minDistance = 52, minRadius = 44) {
+  const parents = points.map((_, index) => index);
+  const find = index => {
+    while (parents[index] !== index) {
+      parents[index] = parents[parents[index]];
+      index = parents[index];
+    }
+    return index;
+  };
+  const unite = (left, right) => {
+    const leftRoot = find(left);
+    const rightRoot = find(right);
+    if (leftRoot !== rightRoot) parents[rightRoot] = leftRoot;
+  };
+  const thresholdSquared = minDistance * minDistance;
+
+  for (let left = 0; left < points.length; left += 1) {
+    for (let right = left + 1; right < points.length; right += 1) {
+      const dx = points[left].x - points[right].x;
+      const dy = points[left].y - points[right].y;
+      if (dx * dx + dy * dy < thresholdSquared) unite(left, right);
+    }
+  }
+
+  const groups = new Map();
+  points.forEach((point, index) => {
+    const root = find(index);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(index);
+  });
+
+  const result = points.map(point => ({
+    ...point,
+    displayX: point.x,
+    displayY: point.y,
+    displaced: false,
+  }));
+  for (const indexes of groups.values()) {
+    if (indexes.length < 2) continue;
+    const center = indexes.reduce((sum, index) => ({
+      x: sum.x + points[index].x / indexes.length,
+      y: sum.y + points[index].y / indexes.length,
+    }), { x: 0, y: 0 });
+    const radius = Math.max(minRadius, indexes.length * minDistance / (2 * Math.PI));
+
+    indexes.forEach((index, order) => {
+      const angle = -Math.PI / 2 + order * 2 * Math.PI / indexes.length;
+      const displayX = center.x + Math.cos(angle) * radius;
+      const displayY = center.y + Math.sin(angle) * radius;
+      result[index] = {
+        ...result[index],
+        displayX,
+        displayY,
+        displaced: Math.hypot(displayX - points[index].x, displayY - points[index].y) > 1,
+      };
+    });
+  }
+  return result;
+}
+
 /** Selection, descriptions, and response ordering do not affect the viewport. */
 export function coordinateSignature(points) {
   return [...new Set(points.map(coordinateKey))].sort().join('|');

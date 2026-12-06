@@ -1,0 +1,54 @@
+﻿Command: node --test src/components/map/artifactMapData.test.mjs
+
+TAP version 13
+# Subtest: accepts real zero, numeric strings, and coordinate limits
+ok 1 - accepts real zero, numeric strings, and coordinate limits
+  ---
+  duration_ms: 2.178
+  ...
+# Subtest: rejects absent, blank, boolean, nonfinite, malformed, and out-of-range coordinates
+ok 2 - rejects absent, blank, boolean, nonfinite, malformed, and out-of-range coordinates
+  ---
+  duration_ms: 0.5219
+  ...
+# Subtest: filters invalid POIs and deduplicates only after finding a valid location
+ok 3 - filters invalid POIs and deduplicates only after finding a valid location
+  ---
+  duration_ms: 2.7671
+  ...
+# Subtest: one POI keeps all of its artifacts; a POI without artifacts is still a marker
+ok 4 - one POI keeps all of its artifacts; a POI without artifacts is still a marker
+  ---
+  duration_ms: 0.2618
+  ...
+# Subtest: viewport signature changes only when coordinate values change
+ok 5 - viewport signature changes only when coordinate values change
+  ---
+  duration_ms: 0.3012
+  ...
+# Subtest: short description is plain text, bounded, and never supplies invented content
+ok 6 - short description is plain text, bounded, and never supplies invented content
+  ---
+  duration_ms: 0.6341
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 128.9117
+
+Exit code: 0
+Scope: pure map-data unit tests; no interactive browser checks.
+
+Review summary (2026-11-24):
+- Read all files under src/components/map/ and src/pages/MuseumMap.jsx.
+- Current visitor flow: MuseumMap -> api.listMapPois(lang, {signal}) -> GET /api/map/pois -> ArtifactMapPage -> ArtifactMap.
+- rg across src found no /map/nearby, navigator.geolocation, watchPosition or getCurrentPosition. Web does not automatically invoke geofencing.
+- Map normalizes valid IDs and GPS, filters to fixed MUSEUM_BOUNDS, draws one Marker per POI; an artifact is selected inside the POI popup.
+- LocationPicker supports map click, drag, 6-decimal rounding and clearing both coordinates; outside picks are ignored/reverted.
+- Conditional P2 usability concern: ArtifactMap.jsx:212-215 and 256-257 draw coincident POIs at exactly the same position with equal initial zIndexOffset; there is no overlap chooser/cluster/floor selector. A lower POI cannot be clicked by mouse when another POI covers it. This is code inspection plus pure-data reproduction, not a browser reproduction or a claim about existing database rows.
+- No new high-priority map defect found in this read-only pass. Source preserved.

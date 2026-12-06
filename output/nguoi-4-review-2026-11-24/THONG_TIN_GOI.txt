@@ -1,0 +1,8 @@
+﻿Ngay review: 2026-11-24 (Asia/Saigon)
+Git HEAD lam moc: f9679ae4eb2dd32d09b66bdec48a0e9a2b142c6d
+Nguon: workspace hien tai, bao gom cac thay doi chua commit; khong chi la noi dung HEAD.
+File chinh: 19
+File phu tro: 20
+Thu muc code/ la ban sao nguyen byte; chua sua loi trong source.
+Xem HUONG_DAN_REVIEW.txt truoc. verification/ chua script va bang chung.
+Goi trich ma de hoc va review; chay ung dung can du an day du va moi truong da cau hinh.

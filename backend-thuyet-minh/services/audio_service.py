@@ -17,7 +17,6 @@ from urllib.parse import quote
 
 from sqlalchemy.orm import Session
 
-from core.config import settings
 from core.exceptions import ConflictError, InvalidDataError, NotFoundError
 from domain.entities import Artifact, ArtifactTranslation, PlayLog
 from domain.schemas import (
@@ -225,7 +224,7 @@ class AudioService:
         if not out.audio_url:
             encoded_text = quote((translation.transcript or translation.title)[:2000])
             out.audio_url = (
-                f"{settings.TTS_PUBLIC_URL}/synthesize"
+                "/api/tts/synthesize"
                 f"?text={encoded_text}&lang={translation.language_code}"
             )
             out.audio_source = "tts"

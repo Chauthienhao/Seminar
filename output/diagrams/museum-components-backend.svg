@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1480" viewBox="0 0 1460 1480">
+<rect width="1460" height="1480" fill="white"/>
+<text x="40" y="24" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#203047">COMPONENT VÀ THÀNH PHẦN CON BACKEND</text>
+<text x="40" y="78" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="26" font-weight="400" fill="#52677c">Các nhóm module nằm trong một ứng dụng FastAPI</text>
+<rect x="40" y="190" width="1380" height="1020" fill="#fff1cf" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="1382" y="203" width="25" height="29" fill="#fff1cf" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1376" y="208" width="12" height="7" fill="#fff1cf" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1376" y="221" width="12" height="7" fill="#fff1cf" stroke="#a57a24" stroke-width="1.8"/>
+<text x="663.0" y="205" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#a57a24">«component»</text>
+<text x="560.6666666666666" y="235" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#203047">Backend chính - FastAPI</text>
+<text x="192.0" y="117" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203047">IPublicMuseumAPI</text>
+<circle cx="300" cy="157" r="9" fill="#ffffff" stroke="#45617a" stroke-width="2.6"/>
+<polyline points="300,166 300,190" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<rect x="294" y="184" width="12" height="12" fill="#fff1cf" stroke="#a57a24" stroke-width="2"/>
+<text x="1040.6666666666667" y="117" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203047">IAdminMuseumAPI</text>
+<circle cx="1150" cy="157" r="9" fill="#ffffff" stroke="#45617a" stroke-width="2.6"/>
+<polyline points="1150,166 1150,190" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<rect x="1144" y="184" width="12" height="12" fill="#fff1cf" stroke="#a57a24" stroke-width="2"/>
+<rect x="90" y="300" width="1280" height="200" fill="#fff9e9" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="1332" y="313" width="25" height="29" fill="#fff9e9" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1326" y="318" width="12" height="7" fill="#fff9e9" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1326" y="331" width="12" height="7" fill="#fff9e9" stroke="#a57a24" stroke-width="1.8"/>
+<text x="663.0" y="315" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#a57a24">«component»</text>
+<text x="663.3333333333334" y="345" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#203047">API Layer</text>
+<rect x="120" y="382" width="350" height="103" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="432" y="395" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="426" y="400" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="426" y="413" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="135" y="397" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="205.50260416666669" y="427" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">Visitor Router</text>
+<rect x="515" y="382" width="350" height="103" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="827" y="395" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="821" y="400" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="821" y="413" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="530" y="397" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="600.6666666666666" y="427" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">Admin Router</text>
+<rect x="955" y="382" width="380" height="103" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="1297" y="395" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1291" y="400" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1291" y="413" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="970" y="397" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="1008.3333333333334" y="427" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">JWT Guard / Security</text>
+<polyline points="300,190 300,382" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<polyline points="1150,190 1150,278 550,278 550,382" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<rect x="294" y="294" width="12" height="12" fill="#fff9e9" stroke="#a57a24" stroke-width="2"/>
+<rect x="544" y="294" width="12" height="12" fill="#fff9e9" stroke="#a57a24" stroke-width="2"/>
+<polyline points="865,433 955,433" fill="none" stroke="#45617a" stroke-width="2.5" stroke-dasharray="8 7"/>
+<polyline points="940.0,441.0 955,433 940.0,425.0" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<rect x="90" y="610" width="1280" height="235" fill="#fff9e9" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="1332" y="623" width="25" height="29" fill="#fff9e9" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1326" y="628" width="12" height="7" fill="#fff9e9" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1326" y="641" width="12" height="7" fill="#fff9e9" stroke="#a57a24" stroke-width="1.8"/>
+<text x="663.0" y="625" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#a57a24">«component»</text>
+<text x="602.5" y="655" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#203047">Business Services</text>
+<rect x="120" y="708" width="270" height="116" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="352" y="721" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="346" y="726" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="346" y="739" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="135" y="723" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="176.16666666666669" y="753" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">AuthService</text>
+<text x="161.0" y="795" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Đăng nhập · JWT</text>
+<rect x="435" y="708" width="270" height="116" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="667" y="721" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="661" y="726" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="661" y="739" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="450" y="723" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="483.6666666666667" y="753" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">AudioService</text>
+<text x="458.6666666666667" y="795" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Hiện vật · audio URL</text>
+<rect x="750" y="708" width="270" height="116" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="982" y="721" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="976" y="726" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="976" y="739" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="765" y="723" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="810.0" y="753" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">MapService</text>
+<text x="787.6666666666666" y="795" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Phòng · POI · tour</text>
+<rect x="1065" y="708" width="275" height="116" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="1302" y="721" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1296" y="726" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1296" y="739" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="1080" y="723" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#a57a24">«component»</text>
+<text x="1104.8333333333333" y="753" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#203047">Upload Service</text>
+<text x="1128.5" y="795" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Lưu / xóa ảnh</text>
+<polyline points="730,500 730,610" fill="none" stroke="#45617a" stroke-width="2.5" stroke-dasharray="8 7"/>
+<polyline points="722.0,595.0 730,610 738.0,595.0" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<text x="760" y="545" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Gọi nghiệp vụ</text>
+<rect x="90" y="955" width="760" height="200" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="812" y="968" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="806" y="973" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="806" y="986" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="403.0" y="970" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#a57a24">«component»</text>
+<text x="284.67447916666663" y="1000" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#203047">Repositories / Data Access</text>
+<text x="233.35677083333334" y="1042" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Artifact · PlayLog · POI · Room · Tour · User</text>
+<text x="315.33333333333337" y="1073" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">SQLAlchemy ORM · Session</text>
+<rect x="960" y="955" width="410" height="200" fill="#ffffff" stroke="#a57a24" stroke-width="2.6"/>
+<rect x="1332" y="968" width="25" height="29" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1326" y="973" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<rect x="1326" y="986" width="12" height="7" fill="#ffffff" stroke="#a57a24" stroke-width="1.8"/>
+<text x="1098.0" y="970" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#a57a24">«component»</text>
+<text x="1048.0" y="1000" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#203047">Files / StaticFiles</text>
+<text x="1074.3333333333333" y="1042" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">uploads/artifacts/</text>
+<text x="1037.6666666666667" y="1073" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">StaticFiles → /uploads/*</text>
+<polyline points="730,845 730,955" fill="none" stroke="#45617a" stroke-width="2.5" stroke-dasharray="8 7"/>
+<polyline points="722.0,940.0 730,955 738.0,940.0" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<polyline points="1200,845 1200,955" fill="none" stroke="#45617a" stroke-width="2.5" stroke-dasharray="8 7"/>
+<polyline points="1192.0,940.0 1200,955 1208.0,940.0" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<text x="765" y="890" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Đọc / ghi dữ liệu</text>
+<text x="1227" y="887" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">File I/O</text>
+<polyline points="90,460 65,460 65,1070 90,1070" fill="none" stroke="#45617a" stroke-width="2.5" stroke-dasharray="8 7"/>
+<polyline points="75.0,1078.0 90,1070 75.0,1062.0" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<text x="105" y="877" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="23" font-weight="400" fill="#52677c">JWT Guard tra UserRepository trực tiếp</text>
+<polyline points="460,1155 460,1210" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<rect x="454" y="1204" width="12" height="12" fill="#fff1cf" stroke="#a57a24" stroke-width="2"/>
+<polyline points="460,1210 460,1255" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<polyline points="445.0,1270.0 445.0462399940031,1268.8231135640824 445.1846748910729,1267.6534830243966 445.4144511940348,1266.4983195421614 445.73415225557267,1265.3647450843757 446.1418070123307,1264.2597485145236 446.6349021371745,1263.1901425039068 447.21039753468864,1262.1625215292609 447.8647450843758,1261.183221215613 448.59391051599954,1260.2582792750472 449.39339828220176,1259.3933982822018 450.25827927504724,1258.5939105159996 451.1832212156129,1257.8647450843757 452.16252152926074,1257.2103975346886 453.19014250390677,1256.6349021371745 454.25974851452366,1256.1418070123307 455.3647450843758,1255.7341522555728 456.4983195421614,1255.4144511940349 457.6534830243965,1255.184674891073 458.82311356408235,1255.0462399940031 460.0,1255.0 461.17688643591765,1255.0462399940031 462.34651697560344,1255.184674891073 463.5016804578386,1255.4144511940349 464.6352549156242,1255.7341522555728 465.74025148547634,1256.1418070123307 466.8098574960932,1256.6349021371745 467.83747847073926,1257.2103975346886 468.8167787843871,1257.8647450843757 469.74172072495276,1258.5939105159996 470.6066017177982,1259.3933982822018 471.40608948400046,1260.2582792750472 472.1352549156242,1261.183221215613 472.78960246531136,1262.1625215292609 473.3650978628255,1263.1901425039068 473.8581929876693,1264.2597485145236 474.2658477444273,1265.3647450843757 474.5855488059652,1266.4983195421614 474.8153251089271,1267.6534830243966 474.9537600059969,1268.8231135640824 475.0,1270.0" fill="none" stroke="#45617a" stroke-width="2.8"/>
+<polyline points="460,1330 460,1279" fill="none" stroke="#45617a" stroke-width="2.5"/>
+<circle cx="460" cy="1270" r="9" fill="#ffffff" stroke="#45617a" stroke-width="2.6"/>
+<text x="510" y="1232" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#203047">MySQL Protocol</text>
+<text x="510" y="1261" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#52677c">SQLAlchemy / PyMySQL</text>
+<rect x="220" y="1330" width="480" height="115" fill="#dcecf8" stroke="#3777a5" stroke-width="2.6"/>
+<rect x="662" y="1343" width="25" height="29" fill="#dcecf8" stroke="#3777a5" stroke-width="1.8"/>
+<rect x="656" y="1348" width="12" height="7" fill="#dcecf8" stroke="#3777a5" stroke-width="1.8"/>
+<rect x="656" y="1361" width="12" height="7" fill="#dcecf8" stroke="#3777a5" stroke-width="1.8"/>
+<text x="393.0" y="1345" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#3777a5">«component»</text>
+<text x="333.8385416666667" y="1375" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#203047">MySQL Data Store</text>
+<text x="342.0" y="1417" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">museum_audio_guide</text>
+<text x="790" y="1240" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#52677c">StaticFiles đọc cùng thư mục</text>
+<text x="790" y="1275" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="25" font-weight="400" fill="#52677c">mà Upload Service ghi ảnh.</text>
+<text x="790" y="1350" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">Các đường nét đứt giữa nhóm biểu diễn</text>
+<text x="790" y="1383" dominant-baseline="text-before-edge" font-family="Arial, sans-serif" font-size="24" font-weight="400" fill="#52677c">phụ thuộc tổng hợp, không phải HTTP.</text>
+</svg>

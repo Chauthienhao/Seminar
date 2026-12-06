@@ -1,0 +1,331 @@
+NGƯỜI 4 — BẢN ĐỒ, TOUR THAM QUAN VÀ KHUNG GIAO DIỆN CMS
+Review mã trong workspace ngày 24/11/2026 (Asia/Saigon).
+
+Gói này chứa bản sao các file được phân công, file phụ trợ để theo dõi luồng,
+giải thích và bằng chứng kiểm chứng. Chưa sửa mã nguồn ứng dụng. Các thay đổi
+đang có của bạn được giữ nguyên. Số dòng dưới đây tham chiếu bản source trong
+code/. Số #16 và #25 dùng theo mô tả bạn cung cấp, chưa đối chiếu issue GitHub.
+
+1. KẾT QUẢ REVIEW THEO MỨC ƯU TIÊN
+
+P1: nên xử lý trước vì ảnh hưởng tính toàn vẹn dữ liệu.
+P2: lỗi chức năng có điều kiện tái hiện rõ ràng.
+
+1.1 [P1] #16 — Tạo tour chưa nguyên tử, có thể lưu dở
+
+Vị trí:
+  backend-thuyet-minh/services/map_service.py:200-203
+  backend-thuyet-minh/repositories/tour_repo.py:34-38,49-53
+
+MapService.create_tour kiểm tra danh sách POI, tạo Tour rồi lặp thêm từng
+TourPoi. TourRepository.create commit ngay tour; add_stop lại commit từng
+điểm. Một POST của frontend vì vậy tạo ra nhiều transaction độc lập.
+
+Đã chèn lỗi before_insert ở điểm dừng thứ hai, chạy chính service/repository
+trên SQLite trong bộ nhớ: sau rollback vẫn còn 1 tour + 1 điểm dừng. API có
+thể báo lỗi dù DB đã có tour dở. Thử tạo lại có thể sinh thêm tour khác.
+
+Hướng sửa: dựng tour cùng toàn bộ tour.stops, add vào session rồi commit một
+lần; rollback toàn bộ khi lỗi. UUID đã có trước nên không cần commit để lấy
+ID. Nếu service quản lý transaction thì repository không được tự commit
+từng bước. Cần xét transaction đã được mở bởi truy vấn xác thực/validation
+trước khi chọn cách dùng Session.begin().
+
+Nhánh sửa lộ trình khác nhánh tạo: replace_stops hiện clear -> flush -> extend
+-> commit một lần. flush chưa phải commit và không tự lưu vĩnh viễn dữ liệu.
+
+1.2 [P2] #25 — Tải chi tiết lỗi nhưng lưu cache rỗng
+
+Vị trí: src/pages/ToursCollections.jsx:50-59,139-140.
+
+Code hiện tại:
+  if (!stopsByTour[tourId]) { ... }
+  catch { setStopsByTour(prev => ({...prev, [tourId]: []})) }
+
+Trong JavaScript, [] là truthy nên ![] là false. Sau lần tải lỗi, đóng rồi
+mở lại tour sẽ không gọi API nữa. UI hiển thị không có điểm dừng, khiến lỗi
+mạng trông giống dữ liệu rỗng hợp lệ. Đây là cache trong state React; wrapper
+fetch đang dùng cache: 'no-store', không phải nguyên nhân từ HTTP cache.
+
+Đã thực thi nguyên thân toggleExpand từ source với API/setter có kiểm soát:
+mở lần đầu lỗi -> đóng -> mở lại, tổng số API call chỉ là 1 và cache giữ [].
+
+Hướng sửa: chỉ cache sau thành công; lưu trạng thái lỗi riêng, cho thử lại.
+Response thành công với stops: [] phải được phân biệt với request thất bại.
+
+Tự kiểm tra bằng giao diện: tải danh sách khi còn mạng, ngắt mạng trước lần
+mở chi tiết đầu tiên, mở tour, bật mạng, đóng/mở lại cùng tour và xem Network.
+
+1.3 [P2] Request chi tiết có thể xóa trạng thái tải/ghi đè kết quả của nhau
+
+Vị trí: src/pages/ToursCollections.jsx:51-59,134-140.
+
+loadingStops chỉ là một ID dùng chung. Mở A rồi mở B khi A còn chờ; A xong
+chạy setLoadingStops(null) dù B chưa xong. B mất spinner và khớp điều kiện
+hiển thị không có điểm dừng.
+
+Đóng/mở lại cùng tour khi request còn chờ có thể tạo hai request. Request
+mới thành công trước, request cũ lỗi muộn sẽ ghi [] đè lên cache thành công.
+Cả hai trường hợp đã tái hiện bằng harness chạy nguyên handler từ source.
+
+Hướng sửa: giữ loading/error theo từng tour, chặn request trùng đang chạy;
+dùng request ID hoặc AbortController để bỏ phản hồi cũ. Khi đổi ngôn ngữ,
+phải phân biệt phản hồi/cache của ngôn ngữ cũ và ngôn ngữ hiện tại.
+
+1.4 [P2] Danh sách âm thầm chỉ trả tối đa 50 tour
+
+Vị trí:
+  backend-thuyet-minh/repositories/tour_repo.py:25-30
+  backend-thuyet-minh/services/map_service.py:181-182,207-208
+  backend-thuyet-minh/api/routers/visitor.py:124-126
+  backend-thuyet-minh/api/routers/admin.py:303-309
+
+list_all mặc định limit=50. Cả hai service gọi mặc định nhưng API/UI không
+có phân trang để lấy phần còn lại. Đã kiểm chứng với 61 tour trong DB:
+danh sách khách và danh sách admin đều chỉ trả 50. Các tour còn lại không
+xuất hiện để khách chọn hoặc admin mở sửa/xóa từ danh sách.
+
+Hướng sửa: thêm phân trang xuyên suốt API/UI, có thứ tự sắp xếp ổn định;
+hoặc bỏ giới hạn nếu chủ động thiết kế danh sách nhỏ không phân trang.
+
+1.5 [P2] Bounding box cố định có thể bỏ sót POI thuộc geofence
+
+Vị trí:
+  backend-thuyet-minh/repositories/poi_repo.py:48-53
+  backend-thuyet-minh/domain/schemas.py:80,92
+
+Hộp ứng viên là lat/lng ±0.01 độ, nhưng schema không giới hạn bán kính theo
+kích thước hộp. Ví dụ kiểm chứng: khách (10.85,106.79), POI (10.861,106.79),
+radius=2000 m. Haversine cho 1223.14 m, nằm trong geofence, nhưng POI bị loại
+trước vì chênh lệch vĩ độ 0.011 > 0.01.
+
+Hướng sửa: xác định bán kính hỗ trợ tối đa và tính hộp bao phủ đủ bán kính
+đó, hoặc tính phạm vi ứng viên theo dữ liệu bán kính. Độ rộng kinh độ phải
+xét vĩ độ. Lỗi có điều kiện khi điểm ở ngoài hộp nhưng trong vòng tròn;
+không khẳng định mọi POI bán kính lớn đều bị lỗi.
+
+1.6 Các điểm cải thiện cần kiểm tra thêm
+
+ArtifactMap.jsx:212-215,256-257 vẽ các POI khác ID có GPS trùng nhau thành
+ghim chồng khít. Chưa có danh sách chọn ghim trùng/chọn tầng/tách ghim.
+normalizePois chỉ khử ID trùng nên giữ cả hai POI. Đây là hạn chế có điều
+kiện, chưa xác nhận DB hiện có GPS trùng hay kiểm tra tương tác trình duyệt.
+
+Modal.jsx chưa có logic đưa/giữ focus bàn phím trong dialog và trả focus về
+nút mở khi đóng. Nên kiểm tra Tab/Escape, nhất là khi có hộp xác nhận.
+
+2. LUỒNG CHẠY BẢN ĐỒ
+
+  /ban-do -> MuseumMap -> ArtifactMapPage
+  -> api.listMapPois(lang, {signal}) -> GET /api/map/pois?lang=vi
+  -> visitor.py -> MapService.list_map_pois
+  -> PoiRepository.list_with_location -> database
+  -> PoiDetail[] có phòng và hiện vật
+  -> normalizePois -> filter(isInMuseum) -> ArtifactMap -> Marker/Popup.
+
+Điểm cần trình bày đúng: /api/map/nearby là API độc lập, chưa được frontend
+gọi và chưa có luồng xin GPS thiết bị. Router ghi dành cho bản mobile sau
+này. Không nên nói ArtifactMap tự gọi nearby hoặc tự phát audio khi đi gần.
+
+Backend lọc GPS khác NULL, đúng miền và hữu hạn. Frontend kiểm tra lại rồi
+loại POI ngoài vùng xem. Không có GPS thì không có ghim, không tự tạo tọa độ.
+Một POI là một ghim; bên trong popup mới chọn hiện vật nếu có nhiều hiện vật.
+
+3. GIẢI THÍCH TỪNG FILE BẢN ĐỒ
+
+src/pages/MuseumMap.jsx:10,17
+  useCallback tạo loadPois theo lang, truyền vào ArtifactMapPage. Đổi ngôn
+  ngữ làm callback đổi nên effect tải POI chạy lại.
+
+src/components/map/ArtifactMapPage.jsx:11-30
+  Quản lý dữ liệu/loading/error/attempt. Tạo AbortController, timeout 15 giây,
+  chỉ nhận response là mảng. Cleanup hủy request khi unmount/đổi nguồn;
+  active chặn cập nhật từ request đã cũ. Retry tăng attempt để tải lại.
+
+src/components/map/artifactMapData.mjs
+  parseCoordinate:2 nhận số hoặc chuỗi số, giữ giá trị 0 hợp lệ; loại chuỗi
+  trắng, boolean, NaN, Infinity, số vượt lat ±90/lng ±180.
+  normalizePois:34 kiểm tra cấu trúc, khử ID trùng, chuẩn hóa phòng/hiện vật,
+  tên/mô tả theo lang; bản EN thiếu thì tên/mô tả POI lùi về VI.
+  coordinateSignature:68 tạo chữ ký từ tập tọa độ duy nhất đã sắp xếp.
+  shortDescription:72 bỏ thẻ HTML, gộp khoảng trắng và rút gọn mô tả.
+
+src/components/map/artifactMapData.test.mjs
+  Sáu unit test: tọa độ đúng/sai, dữ liệu POI/trùng ID, POI nhiều hoặc không
+  có hiện vật, chữ ký tọa độ ổn định, mô tả dạng chữ ngắn gọn.
+
+src/components/map/ArtifactMap.jsx
+  Dòng 230 chuẩn hóa và lọc trong vùng bảo tàng. Dòng 231-234 dùng chữ ký tọa
+  độ để không tự căn lại khi chọn ghim, đổi nội dung hoặc đảo thứ tự response.
+  FitArtifactBounds:47 cập nhật giới hạn zoom và căn vùng các điểm.
+  MuseumResetControl:71 tạo nút về vùng ghim.
+  MuseumPopupBounds:97 giữ popup trong khung, giới hạn kích thước; Popup đặt
+  autoPan=false để không kéo bản đồ vượt giới hạn khi ghim ở sát mép.
+  PoiPopup:172 hiển thị tên điểm, mã QR, phòng, ảnh/mô tả; dropdown khi nhiều
+  hiện vật. Link đi đến hiện vật đang chọn hoặc POI khi không có hiện vật.
+  PoiMarker:200 đặt Marker, Tooltip, Popup; đổi icon khi chọn, gắn data attrs.
+  Dòng 259-265 hiển thị loading/lỗi có thử lại/trạng thái dữ liệu rỗng.
+
+src/components/map/museumMapConfig.mjs
+  MUSEUM_BOUNDS:4, MUSEUM_CENTER:8, các mức zoom và isInMuseum:15.
+  Vùng xem bao gồm tọa độ mẫu, chưa phải ranh giới khuôn viên đo thực tế.
+  Dữ liệu ngoài vùng không tự nới rộng giới hạn xem.
+
+src/components/map/museumMapLeaflet.js
+  Dùng chung polygon che vùng ngoài, URL/attribution OpenStreetMap và icon.
+  updateMuseumLimits:16 tính minZoom theo kích thước viewport, cập nhật
+  min/max zoom rồi panInsideBounds. Tile gốc tối đa zoom 19; zoom cao hơn là
+  phóng ảnh nền có sẵn, không có thêm chi tiết địa lý thật.
+
+src/components/map/ArtifactMap.css
+  Kiểu khung bản đồ, ghim/tooltip/popup/ảnh/thông báo và màn hình nhỏ; các
+  selector của bản đồ giúp giảm ảnh hưởng ra giao diện khác.
+
+src/components/map/LocationPicker.jsx
+  Nhận lat/lng dạng giá trị form và onChange; parse ở dòng 56-62.
+  Dòng 65-78 tải ghim POI khác làm tham chiếu, loại excludeId đang sửa.
+  Dòng 80-94: click hoặc kết thúc kéo ghim -> kiểm tra vùng -> làm tròn 6 số
+  thập phân -> onChange({lat,lng}). Kéo ra ngoài trả ghim về vị trí cũ.
+  Dòng 134-138 xóa GPS bằng onChange({lat:'',lng:''}).
+  Component chỉ chọn vị trí; PoisAdmin mới là nơi gửi request lưu.
+  Sáu số thập phân là cách biểu diễn, không cam kết độ chính xác GPS.
+
+src/components/map/README.md
+  Tài liệu nguồn dữ liệu, vùng xem, phụ thuộc Internet và lệnh chạy/test.
+
+4. HAVERSINE, BOUNDING BOX VÀ GPS CỦA POI
+
+Haversine trong MapService._haversine_meters:171 tính khoảng cách cung ngắn
+nhất giữa hai GPS trên Trái Đất xấp xỉ hình cầu. Đổi độ sang radian rồi dùng:
+
+  R = 6_371_000 m
+  a = sin²(delta_phi/2) + cos(phi1)*cos(phi2)*sin²(delta_lambda/2)
+  d = 2*R*asin(sqrt(a))
+
+Kết quả là mét, không phải đường đi trong hành lang/cầu thang hoặc khoảng
+cách giữa các tầng. find_nearest_poi:156 chỉ giữ d <= radius của POI, mặc
+định 10 m khi giá trị falsey. Nhiều POI hợp lệ thì lấy gần nhất; không có trả null.
+
+Bounding box giúp SQL lọc ứng viên trước, giảm số bản ghi tải và phép lượng
+giác. Đây là tối ưu hiệu năng, không phải điều kiện bắt buộc của Haversine.
+Hộp phải bao đủ vùng có thể hợp lệ; Haversine mới quyết định thuộc geofence.
+Không nhầm hộp quanh vị trí khách với MUSEUM_BOUNDS cố định của giao diện.
+
+GPS thuộc Poi vì đây là vị trí vật lý dán QR, một tủ/cổng/quầy thông tin.
+Quan hệ Room -> nhiều Poi -> mỗi Poi nhiều Artifact. Nhiều hiện vật cùng
+chỗ dùng một tọa độ và một ghim, tránh dữ liệu GPS lặp/lệch nhau; POI không
+có hiện vật vẫn có thể xuất hiện. Artifact giữ poi_id để tham chiếu vị trí.
+
+5. BACKEND TOUR VÀ Ý NGHĨA null SO VỚI []
+
+TourRepository:
+  get_by_id:14 dùng joinedload tải stop, POI, phòng, hiện vật, bản dịch.
+  list_all:25 tải danh sách với giới hạn 50 đang cần xem lại.
+  create/update/delete thực hiện CRUD SQLAlchemy; add_stop thêm liên kết;
+  replace_stops:55 xóa liên kết cũ và thêm toàn bộ liên kết mới một lần commit.
+
+MapService:
+  list_tours/get_tour:181-187 trả summary/detail theo ngôn ngữ.
+  create_tour:189 kiểm tra POI rồi lưu tour/stop, có lỗi mục 1.1.
+  update_tour:210 cập nhật metadata và tùy chọn thay lộ trình.
+  _validate_stop_ids:254 từ chối ID trùng hoặc không tồn tại.
+  _to_tour_stops:261 sắp theo step_order rồi dựng response.
+  _to_tour_admin:267 trả cả trường Việt/Anh cho form CMS.
+  _to_tour_summary:280 chọn title/description theo lang, đếm số điểm.
+
+visitor.py:124-134:
+  GET /api/tours -> TourSummary[]; GET /api/tours/{id} -> TourDetail.
+admin.py:303-352:
+  GET/POST /api/admin/tours; PUT/DELETE /api/admin/tours/{id}.
+  Router có prefix/admin; main.py gắn thêm/api. Các route kiểm tra
+  get_current_user; code hiện chấp nhận SUPER_ADMIN/STAFF theo tài khoản DB.
+  POST thành công 201, DELETE 204, không có ID 404, lộ trình không hợp lệ 400.
+
+Khi PUT sửa tour:
+  Không gửi poi_ids_in_order -> giữ lộ trình cũ.
+  poi_ids_in_order: null     -> giữ lộ trình cũ.
+  poi_ids_in_order: []       -> xóa hết liên kết điểm dừng, không xóa POI gốc.
+  poi_ids_in_order: ['C','A'] -> thay bằng C bước 1, A bước 2.
+
+Lý do: model_dump(exclude_unset=True) lấy các trường đã gửi; service pop
+poi_ids_in_order thành new_order. Nếu is None thì chỉ update metadata;
+mọi mảng khác, kể cả rỗng, đều đi qua replace_stops. Đã kiểm chứng trên tour
+có một điểm: gửi null còn 1; gửi [] còn 0. Form CMS hiện luôn gửi mảng.
+
+6. FRONTEND TOUR VÀ BA COMPONENT CMS
+
+ToursAdmin.jsx:
+  Tải tour, mở TourModal tạo/sửa, gọi confirm trước khi xóa.
+  TourModal:146 giữ metadata trong form, POI theo thứ tự ở mảng stops.
+  available:166 loại điểm đã chọn; addStop:168 nối cuối; move:174 hoán đổi
+  phần tử bằng nút lên/xuống; removeStop:179 loại điểm dừng.
+  handleSubmit:181 chuẩn hóa ô nhập, gửi poi_ids_in_order=stops.map(s=>s.id).
+  Backend enumerate(...,start=1) tạo step_order từ thứ tự mảng.
+  Ví dụ stops=[p2,p1] -> p2 bước 1, p1 bước 2; không phải tự tối ưu tuyến đi bộ.
+
+ToursCollections.jsx:
+  Effect:22 tải danh sách theo lang, xóa cache chi tiết khi đổi ngôn ngữ.
+  filtered:38 tìm tiêu đề ngay trên client. toggleExpand:44 chỉ tải detail
+  khi mở tour; stopsByTour cache theo ID để mở lại nhanh, đang có lỗi 1.2/1.3.
+  Một POI có một hiện vật -> mở thẳng hiện vật; nhiều/không hiện vật -> mở POI.
+  Trang hiện không vẽ đường nối tour trên bản đồ.
+
+Feedback.jsx:
+  FeedbackProvider bọc CMS bằng Context. useToast cung cấp success/error;
+  toast tự mất sau 3500 ms. useConfirm cho confirm(options) trả Promise;
+  await confirm(...) nhận true/false để quyết định có gọi API xóa hay không.
+
+Modal.jsx:
+  Nhận title/onClose/children/size. Tạo lớp phủ/dialog; khóa cuộn body;
+  đóng bằng Escape/nút X/click nền. Cleanup gỡ listener và phục hồi overflow.
+
+ui.jsx:
+  Field/inputClass thống nhất nhãn/gợi ý/ô nhập; required trên Field chỉ vẽ
+  dấu sao. Biến valid của TourModal tự kiểm tra tên bằng trim.
+  Button/IconButton thống nhất nút và trạng thái loading/disabled.
+  PageHeader/LoadingRow/ErrorBox tái sử dụng tiêu đề/tải/lỗi.
+  toTextOrNull chuyển chữ trống thành null; toNumberOrNull chuyển ô số trống
+  thành null, ngược lại Number(v). Helper không thay validation của API.
+
+7. FILE TRONG GÓI VÀ THỨ TỰ HỌC
+
+code/ giữ đúng đường dẫn tương đối của dự án. Có đủ 19 file chính trong phân
+công, trong đó toàn bộ 9 file components/map, cùng 20 file phụ trợ. FILES.csv
+liệt kê đường dẫn/số dòng/SHA-256, SHA256SUMS.txt giúp đối chiếu nội dung.
+
+File phụ trợ gồm entities/schemas, PoiRepository/RoomRepository, cấu hình
+và dependency backend, API client/i18n, nơi nhúng picker/FeedbackProvider,
+router ứng dụng, schema DB.sql và danh sách dependency.
+Không đóng gói .env, token, DB thật, node_modules hoặc virtualenv.
+Đây là gói trích source để học và review, chưa phải ứng dụng chạy độc lập.
+
+Thứ tự đọc:
+  (1) entities.py + schemas.py: quan hệ và payload.
+  (2) MuseumMap -> ArtifactMapPage -> api -> visitor -> service -> poi_repo.
+  (3) artifactMapData -> ArtifactMap -> config/Leaflet/CSS.
+  (4) PoisAdmin -> LocationPicker.
+  (5) ToursAdmin -> adminApi -> admin router -> service -> tour_repo.
+  (6) ToursCollections -> Feedback/Modal/ui -> quay lại các lỗi review.
+
+8. KIỂM CHỨNG ĐÃ CHẠY VÀ GIỚI HẠN
+
+node --test src/components/map/artifactMapData.test.mjs
+  -> 6/6 đạt, exit 0. Log: verification/map-tests.txt.
+npm run build
+  -> thành công, exit 0; Vite cảnh báo chunk JS chính lớn hơn 500 kB.
+  Log: verification/frontend-build.log. PowerShell hiển thị stderr của
+  cảnh báo dưới dạng NativeCommandError, nhưng tiến trình build exit 0.
+python output/nguoi-4-review-2026-11-24/verification/backend_review_checks.py
+  -> exit 0, bốn nhóm kiểm chứng: #16, null/[], bounding box, giới hạn 50.
+node output/nguoi-4-review-2026-11-24/verification/tours-ui-review.mjs
+  -> exit 0, ba tình huống: cache lỗi, loading dùng chung, phản hồi cũ ghi đè.
+
+Script backend dùng SQLite :memory: với service/repository thật, có chặn
+kết nối đến engine cấu hình DB bảo tàng. Script UI lấy nguyên handler từ
+source, thay API/setter bằng mô hình điều khiển; chưa mount React/browser.
+Các assertion xác nhận lỗi hiện có, không phải test cho bản đã sửa.
+
+Để chạy lại, đặt gói ở output/nguoi-4-review-2026-11-24 trong dự án đầy đủ,
+dùng môi trường đã cài dependency và chạy từ thư mục gốc. Gói trích source
+không thay thế toàn dự án/cấu hình môi trường/DB. Chưa kiểm tra E2E qua HTTP,
+tương tác Leaflet trên trình duyệt, GPS thật hoặc độ chính xác trong nhà.
