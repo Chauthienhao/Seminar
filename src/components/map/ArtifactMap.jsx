@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Circle, MapContainer, Marker, Polyline, Polygon, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
+import { MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
 import { Link } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -15,66 +15,128 @@ import {
 } from './artifactMapData.mjs';
 import {
   isInMuseum,
-  MUSEUM_BOUNDS,
   MUSEUM_CENTER,
-  MUSEUM_FOCUS_ZOOM,
-  MUSEUM_MAX_ZOOM,
-  MUSEUM_MIN_ZOOM,
-  MUSEUM_ZOOM_STEP,
   TILE_MAX_ZOOM,
 } from './museumMapConfig.mjs';
 import {
-  OUTSIDE_MUSEUM,
   TILE_ATTRIBUTION,
   TILE_URL,
   VISITOR_DEFAULT_ICON,
   VISITOR_SELECTED_ICON,
-  updateMuseumLimits,
 } from './museumMapLeaflet.js';
 import { pick, useLang } from '../../lib/i18n.jsx';
 
 const EMPTY_POIS = [];
 const MAX_GPS_ACCURACY_METERS = 50;
-const LOCATION_ICON = L.divIcon({
-  className: 'artifact-map-user-location',
-  html: '<span class="artifact-map-user-location-dot"></span>',
-  iconSize: [40, 40],
-  iconAnchor: [20, 20],
-});
+const MAP_MIN_ZOOM = 3;
+const MAP_MAX_ZOOM = 19;
+const INITIAL_ZOOM_INCREASE = 1;
 
-function focusArtifacts(map, points) {
-  if (!points.length) {
-    map.setView(MUSEUM_CENTER, map.getMinZoom(), { animate: false });
-  } else if (points.length === 1) {
-    map.setView(points[0], Math.max(map.getMinZoom(), MUSEUM_FOCUS_ZOOM), { animate: false });
-  } else {
-    map.fitBounds(L.latLngBounds(points), {
-      padding: [36, 36], maxZoom: Math.max(map.getMinZoom(), MUSEUM_FOCUS_ZOOM), animate: false,
-    });
-  }
-}
-
-function FitArtifactBounds({ points }) {
+function InitialMapView({ locations, loading }) {
   const map = useMap();
-  useEffect(() => {
-    updateMuseumLimits(map);
-    focusArtifacts(map, points);
-  }, [map, points]);
+  const initialized = useRef(false);
+  const userInteracted = useRef(false);
 
   useEffect(() => {
-    const onResize = () => updateMuseumLimits(map);
-    map.on('resize', onResize);
-    if (typeof ResizeObserver === 'undefined') return () => map.off('resize', onResize);
-    const observer = new ResizeObserver(() => {
-      map.invalidateSize({ pan: false });
-      updateMuseumLimits(map);
-    });
-    observer.observe(map.getContainer());
+    const container = map.getContainer();
+    const markInteraction = () => {
+      userInteracted.current = true;
+    };
+    const options = { passive: true };
+    container.addEventListener('pointerdown', markInteraction, options);
+    container.addEventListener('touchstart', markInteraction, options);
+    container.addEventListener('wheel', markInteraction, options);
+    container.addEventListener('dblclick', markInteraction);
+    container.addEventListener('keydown', markInteraction);
     return () => {
-      observer.disconnect();
-      map.off('resize', onResize);
+      container.removeEventListener('pointerdown', markInteraction, options);
+      container.removeEventListener('touchstart', markInteraction, options);
+      container.removeEventListener('wheel', markInteraction, options);
+      container.removeEventListener('dblclick', markInteraction);
+      container.removeEventListener('keydown', markInteraction);
     };
   }, [map]);
+
+  useEffect(() => {
+    if (initialized.current || loading) return;
+    initialized.current = true;
+    if (userInteracted.current) return;
+    if (locations.length) {
+      map.fitBounds(L.latLngBounds(locations), {
+        padding: [50, 50],
+        maxZoom: MAP_MAX_ZOOM,
+        animate: false,
+      });
+      map.setZoom(Math.min(MAP_MAX_ZOOM, map.getZoom() + INITIAL_ZOOM_INCREASE), { animate: false });
+    } else {
+      map.setView(MUSEUM_CENTER, MAP_MIN_ZOOM, { animate: false });
+    }
+  }, [loading, locations, map]);
+  return null;
+}
+
+function MapResizeHandler({ targetRef }) {
+  const map = useMap();
+  useEffect(() => {
+    let frame = null;
+    const invalidateSize = () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        map.invalidateSize({ pan: false });
+      });
+    };
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(invalidateSize);
+    observer?.observe(map.getContainer());
+    if (targetRef.current) observer?.observe(targetRef.current);
+    window.addEventListener('resize', invalidateSize);
+    document.addEventListener('fullscreenchange', invalidateSize);
+    invalidateSize();
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize', invalidateSize);
+      document.removeEventListener('fullscreenchange', invalidateSize);
+    };
+  }, [map, targetRef]);
+  return null;
+}
+
+function ViewAllControl({ locations, t }) {
+  const map = useMap();
+  const locationsRef = useRef(locations);
+  locationsRef.current = locations;
+
+  useEffect(() => {
+    const control = L.control({ position: 'topleft' });
+    let button = null;
+    const viewAll = event => {
+      L.DomEvent.stop(event);
+      const currentLocations = locationsRef.current;
+      if (!currentLocations.length) return;
+      map.fitBounds(L.latLngBounds(currentLocations), {
+        padding: [50, 50],
+        maxZoom: MAP_MAX_ZOOM,
+      });
+    };
+    control.onAdd = () => {
+      const container = L.DomUtil.create('div', 'artifact-map-map-controls');
+      button = L.DomUtil.create('button', 'artifact-map-control-button artifact-map-icon-control', container);
+      button.type = 'button';
+      button.title = t('map.viewAll');
+      button.setAttribute('aria-label', t('map.viewAll'));
+      button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2" /><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3" /></svg>';
+      L.DomEvent.on(button, 'click', viewAll);
+      L.DomEvent.disableClickPropagation(container);
+      L.DomEvent.disableScrollPropagation(container);
+      return container;
+    };
+    control.addTo(map);
+    return () => {
+      if (button) L.DomEvent.off(button, 'click', viewAll);
+      control.remove();
+    };
+  }, [map, t]);
   return null;
 }
 
@@ -103,51 +165,33 @@ function GpsTracker({ tracking, onLocation, onError }) {
   return null;
 }
 
-function GpsMarker({ location, poiPoints, poiSignature }) {
+function GpsMarker({ location }) {
   const map = useMap();
-  const gpsCentered = useRef(false);
-  const focusedPoiSignature = useRef(null);
+  const markerRef = useRef(null);
 
-  const fitLocationAndPois = () => {
+  useEffect(() => {
     if (!location) return;
-    if (!poiPoints.length) {
-      map.setView([location.lat, location.lng], Math.max(map.getMinZoom(), 16), { animate: false });
+    const position = [location.lat, location.lng];
+    if (markerRef.current) {
+      markerRef.current.setLatLng(position);
       return;
     }
-    map.fitBounds(L.latLngBounds([[location.lat, location.lng], ...poiPoints]), {
-      padding: [96, 96],
-      maxZoom: Math.max(map.getMinZoom(), MUSEUM_FOCUS_ZOOM),
-      animate: false,
-    });
-  };
+    markerRef.current = L.circleMarker(position, {
+      radius: 12,
+      color: '#fff',
+      weight: 3,
+      fillColor: '#1a73e8',
+      fillOpacity: 1,
+      pane: 'markerPane',
+      interactive: false,
+    }).addTo(map);
+  }, [location, map]);
 
-  useEffect(() => {
-    if (!location) return;
-    if (!gpsCentered.current || focusedPoiSignature.current !== poiSignature) {
-      fitLocationAndPois();
-      focusedPoiSignature.current = poiSignature;
-      gpsCentered.current = true;
-    }
-  }, [location, map, poiPoints, poiSignature]);
-
-  useEffect(() => {
-    if (!location) return undefined;
-    const keepGpsVisible = () => {
-      if (!map.getBounds().contains([location.lat, location.lng])) fitLocationAndPois();
-    };
-    map.on('zoomend', keepGpsVisible);
-    return () => map.off('zoomend', keepGpsVisible);
-  }, [location, map, poiPoints, poiSignature]);
-
-  if (!location) return null;
-  return <>
-    <Circle
-      center={[location.lat, location.lng]}
-      radius={location.accuracy}
-      pathOptions={{ color: '#2878ce', fillColor: '#2878ce', fillOpacity: 0.15, weight: 1 }}
-    />
-    <Marker position={[location.lat, location.lng]} icon={LOCATION_ICON} title="Vị trí của bạn" zIndexOffset={2000} />
-  </>;
+  useEffect(() => () => {
+    if (markerRef.current) map.removeLayer(markerRef.current);
+    markerRef.current = null;
+  }, [map]);
+  return null;
 }
 
 function MuseumPopupBounds() {
@@ -176,8 +220,7 @@ function MuseumPopupBounds() {
         const bottom = frame.bottom - 12;
         const dx = rect.left < left ? left - rect.left : rect.right > right ? right - rect.right : 0;
         const dy = rect.top < top ? top - rect.top : rect.bottom > bottom ? bottom - rect.bottom : 0;
-        // Move the card within the map instead of allowing Leaflet autoPan to
-        // move the viewport beyond maxBounds for a marker near an edge.
+        // Keep the popup within the map without moving the viewport.
         if (dx || dy) {
           popup.options.offset = L.point(dx, 7 + dy);
           popup.update();
@@ -303,11 +346,6 @@ function SpreadPoiMarkers({ pois, selectedId, onSelect }) {
       const display = positions[poi.id];
       const position = display?.position ?? [poi.lat, poi.lng];
       return <React.Fragment key={poi.id}>
-        {display?.displaced && <Polyline
-          positions={[[poi.lat, poi.lng], position]}
-          pathOptions={{ color: '#435363', opacity: 0.75, weight: 2 }}
-          interactive={false}
-        />}
         <PoiMarker poi={poi} position={position} selectedId={selectedId} onSelect={onSelect} />
       </React.Fragment>;
     })}
@@ -322,11 +360,13 @@ export default function ArtifactMap({ pois = EMPTY_POIS, loading = false, error 
   const { lang, t } = useLang();
   const normalized = useMemo(() => normalizePois(pois, lang).filter(isInMuseum), [pois, lang]);
   const signature = coordinateSignature(normalized);
-  // The signature consists only of unique coordinate values. Selecting a marker
-  // or receiving a reordered response never refits.
   const points = useMemo(() => signature ? signature.split('|').map(pair => pair.split(',').map(Number)) : [], [signature]);
-  const [selectedId, setSelectedId] = useState(null);
   const [location, setLocation] = useState(null);
+  const locations = useMemo(
+    () => location ? [[location.lat, location.lng], ...points] : points,
+    [location, points],
+  );
+  const [selectedId, setSelectedId] = useState(null);
   const [gpsErrorMessage, setGpsErrorMessage] = useState('');
   const [audioMessage, setAudioMessage] = useState('');
   const [audioBlocked, setAudioBlocked] = useState(false);
@@ -450,27 +490,30 @@ export default function ArtifactMap({ pois = EMPTY_POIS, loading = false, error 
     audioRef.current?.pause();
   }, []);
 
+  const mapContainerRef = useRef(null);
+
   return (
-    <section className="artifact-map" style={{ height }} aria-label={t('map.ariaLabel')} aria-busy={loading}>
-      <MapContainer center={MUSEUM_CENTER} zoom={MUSEUM_MIN_ZOOM}
-        minZoom={MUSEUM_MIN_ZOOM} maxZoom={MUSEUM_MAX_ZOOM}
-        zoomSnap={MUSEUM_ZOOM_STEP} zoomDelta={MUSEUM_ZOOM_STEP}
-        maxBounds={MUSEUM_BOUNDS} maxBoundsViscosity={1} bounceAtZoomLimits={false} touchZoom="center"
+    <section ref={mapContainerRef} className="artifact-map" style={{ height }}
+      aria-label={t('map.ariaLabel')} aria-busy={loading}>
+      <MapContainer center={MUSEUM_CENTER} zoom={MAP_MIN_ZOOM}
+        minZoom={MAP_MIN_ZOOM} maxZoom={MAP_MAX_ZOOM}
+        zoomSnap={0.25} zoomDelta={0.25}
+        zoomControl scrollWheelZoom doubleClickZoom touchZoom dragging
         className="artifact-map-canvas"
-        style={{ height: '100%', width: '100%' }} scrollWheelZoom>
+        style={{ height: '100%', width: '100%' }}>
         <TileLayer url={TILE_URL}
-          maxNativeZoom={TILE_MAX_ZOOM} maxZoom={Infinity} bounds={MUSEUM_BOUNDS} noWrap
+          maxNativeZoom={TILE_MAX_ZOOM} maxZoom={MAP_MAX_ZOOM}
           attribution={TILE_ATTRIBUTION} />
-        <Polygon positions={OUTSIDE_MUSEUM} stroke={false} fillColor="#edf0eb" fillOpacity={1}
-          fillRule="evenodd" interactive={false} />
-        <FitArtifactBounds points={points} />
+        <InitialMapView locations={locations} loading={loading} />
+        <MapResizeHandler targetRef={mapContainerRef} />
+        <ViewAllControl locations={locations} t={t} />
         <MuseumPopupBounds />
         <GpsTracker
           tracking
           onLocation={handleGpsPosition}
           onError={handleGpsError}
         />
-        <GpsMarker location={location} poiPoints={points} poiSignature={signature} />
+        <GpsMarker location={location} />
         <SpreadPoiMarkers pois={normalized} selectedId={selectedId} onSelect={setSelectedId} />
       </MapContainer>
       {gpsErrorMessage && <p className="artifact-map-gps-error" role="alert">{gpsErrorMessage}</p>}

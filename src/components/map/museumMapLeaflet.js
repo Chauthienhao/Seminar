@@ -28,20 +28,26 @@ export function updateMuseumLimits(map) {
   map.panInsideBounds(MUSEUM_AREA, { animate: false });
 }
 
-function makeIcon(selected, width = 32, height = 42) {
+function makeIcon(
+  selected,
+  width = 32,
+  height = 42,
+  iconAnchor = [width / 2, height - 2],
+  popupAnchor = [0, -height + 7],
+) {
   // Only static SVG and application-owned colors enter divIcon HTML.
   const color = selected ? '#7c2741' : '#2878ce';
   return L.divIcon({
     className: 'artifact-map-marker' + (selected ? ' is-selected' : ''),
     html: `<svg width="${width}" height="${height}" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16 40S2 25.5 2 16a14 14 0 1 1 28 0c0 9.5-14 24-14 24Z" fill="${color}" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="15.5" r="5" fill="#fff"/></svg>`,
     iconSize: [width, height],
-    iconAnchor: [width / 2, height - 2],
-    popupAnchor: [0, -height + 7],
+    iconAnchor,
+    popupAnchor,
     tooltipAnchor: [width / 2, -height + 18],
   });
 }
 
 export const DEFAULT_ICON = makeIcon(false);
 export const SELECTED_ICON = makeIcon(true);
-export const VISITOR_DEFAULT_ICON = makeIcon(false, 44, 58);
-export const VISITOR_SELECTED_ICON = makeIcon(true, 44, 58);
+export const VISITOR_DEFAULT_ICON = makeIcon(false, 38, 62, [19, 62], [0, -55]);
+export const VISITOR_SELECTED_ICON = makeIcon(true, 38, 62, [19, 62], [0, -55]);

@@ -179,6 +179,7 @@ export default {
 
   map: {
     ariaLabel: 'Map of points of interest',
+    viewAll: 'Show all GPS + POIs',
     noImage: 'No image',
     artifactsHere: 'Artifacts at this point ({count})',
     poiCode: 'Point code (QR)',
