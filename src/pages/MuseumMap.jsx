@@ -10,8 +10,7 @@ export default function MuseumMap() {
   const loadPois = useCallback((signal) => api.listMapPois(lang, { signal }), [lang])
   return (
     <section
-      className="relative isolate z-0 w-full"
-      style={{ width: '100%', height: '70vh', minHeight: 400 }}
+      className="museum-map-page relative isolate z-0 w-full"
       aria-label={t('map.ariaLabel')}
     >
       <ArtifactMapPage loadPois={loadPois} height="100%" />

@@ -179,6 +179,7 @@ export default {
 
   map: {
     ariaLabel: 'Bản đồ điểm tham quan',
+    viewAll: 'Xem tất cả GPS + POI',
     noImage: 'Chưa có ảnh',
     artifactsHere: 'Hiện vật tại điểm này ({count})',
     poiCode: 'Mã điểm (QR)',
