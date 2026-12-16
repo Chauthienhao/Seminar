@@ -11,3 +11,4 @@ __pycache__
 *.pyc
 # Ảnh phòng có trong Git; cần tự sao lưu uploads/artifacts/ cùng database.
 backend-thuyet-minh/uploads/artifacts/
+backend-thuyet-minh/uploads/audios/
